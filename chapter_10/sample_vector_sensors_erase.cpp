@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_vector_sensors_erase.cpp
+ * @brief Like sample_vector_sensors.cpp, with emphasis on removing the oldest reading with @c erase().
+ */
 // sample_vector_sensors_erase.cpp
 #include <iostream>
 #include <vector>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success, 1 on invalid input.
+ */
 int main()
 {
     std::vector<double> sensorReadings{23.5, 24.1, 22.8, 23.9, 25.0};

@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file SharedLogger_weak_prompt.cpp
+ * @brief Implementation of SharedLogger (weak-prompt version).
+ * @see SharedLogger_weak_prompt.hpp
+ */
 #include "SharedLogger_weak_prompt.hpp"
 
 #include <chrono>

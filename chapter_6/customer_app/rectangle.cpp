@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file rectangle.cpp
+ * @brief Implementation of the Rectangle class.
+ * @see rectangle.h
+ */
 //  rectangle_member_functions.cpp
 // This file demonstrates the use of member functions in a class.
 // It shows how to define member functions outside the class definition.

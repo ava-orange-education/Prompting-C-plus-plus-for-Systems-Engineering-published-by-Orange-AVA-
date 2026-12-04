@@ -15,12 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file thread_detach_example.cpp
+ * @brief Detaches a background monitoring thread. It is cut off when @c main returns first.
+ */
 // thread_detach_example.cpp
 // Demonstrates detaching a background thread for system monitoring
 #include <chrono>
 #include <iostream>
 #include <thread>
 
+/** @brief Background task that reports system health once a second for about 8 seconds. */
 void monitor_system()
 {
     auto start = std::chrono::steady_clock::now();
@@ -32,6 +37,10 @@ void monitor_system()
     std::cout << "[Monitor] Timed out and shutting down cleanly.\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Main: Starting server...\n";

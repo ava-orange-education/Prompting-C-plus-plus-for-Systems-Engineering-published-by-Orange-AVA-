@@ -15,14 +15,23 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_transform_add.cpp
+ * @brief Adds two vectors element by element with the binary form of @c std::transform.
+ */
 // sample_transform_add.cpp
 // Demonstrates using std::transform to add elements of two vectors
 #include <algorithm>
 #include <iostream>
 #include <vector>
 
+/** @brief Returns @p a + @p b. @param a First operand. @param b Second operand. */
 int add(int a, int b) { return a + b; }
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     std::vector<int> v1{ 1, 2, 3, 4 };

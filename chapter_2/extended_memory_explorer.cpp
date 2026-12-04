@@ -15,8 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file extended_memory_explorer.cpp
+ * @brief Prints the value, address and size of variables of several fundamental types.
+ */
 // extended_memory_explorer.cpp
 #include <iostream>
+/**
+ * @brief Program entry point. Prints value, address and @c sizeof for int, double, char, float and bool.
+ * @return 0 on success.
+ */
 int main()
 {
     int i = 42;

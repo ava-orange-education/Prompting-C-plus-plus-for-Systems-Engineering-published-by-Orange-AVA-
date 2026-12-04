@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sensor_calibrator_reuse.cpp
+ * @brief Reuses one functor type, configured with different calibration factors, for different sensors.
+ */
 // sensor_calibrator_reuse.cpp
 // Demonstrates reusability and encapsulation of functors in sensor calibration.
 #include <algorithm>
@@ -22,16 +26,23 @@
 #include <vector>
 
 // Functor definition
+/** @brief Functor that converts a raw sensor value to °C using a per-sensor calibration factor. */
 struct SensorCalibrator
 {
     double calibrationFactor;
 
     // Constructor to set the calibration factor
+    /** @brief Constructs the calibrator. @param factor Multiplier applied to raw values. */
     SensorCalibrator(double factor) : calibrationFactor(factor)
     {
     }
 
     // Overloaded function call operator
+    /**
+     * @brief Calibrates one reading.
+     * @param rawValue Raw sensor value (scaled Kelvin).
+     * @return <tt>rawValue * calibrationFactor - 273.15</tt>, in °C.
+     */
     double operator()(double rawValue) const
     {
         // Apply calibration and convert to Celsius
@@ -40,6 +51,11 @@ struct SensorCalibrator
 };
 
 // Utility function to print readings
+/**
+ * @brief Prints a labelled, space-separated list of readings.
+ * @param readings Values to print.
+ * @param label Text printed before the values.
+ */
 void printReadings(const std::vector<double> &readings, const std::string &label)
 {
     std::cout << label << ": ";
@@ -50,6 +66,10 @@ void printReadings(const std::vector<double> &readings, const std::string &label
     std::cout << '\n';
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Raw sensor readings (simulated)

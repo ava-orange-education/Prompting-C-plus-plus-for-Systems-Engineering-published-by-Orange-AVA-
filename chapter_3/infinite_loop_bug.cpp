@@ -15,11 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file infinite_loop_bug.cpp
+ * @brief Shows an infinite loop caused by a missing increment.
+ * @warning Running this program never terminates; stop it with Ctrl+C.
+ */
 
 // infinite_loop_bug.cpp
 // This program demonstrates an infinite loop due to a missing increment in the loop condition
 #include <iostream>
 
+/**
+ * @brief Program entry point. Prints 0 forever.
+ * @return Never returns.
+ */
 int main()
 {
     int i = 0;

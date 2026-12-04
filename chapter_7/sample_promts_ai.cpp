@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_promts_ai.cpp
+ * @brief Code generated from a prompt: a function that prints a @c shared_ptr<string> taken by const reference.
+ * @note Not a complete program; it has no @c main.
+ */
 // function that takes a shared_ptr<string> by const reference and prints it
 #include <algorithm>
 #include <cctype>
@@ -29,6 +34,10 @@
 #include <unordered_map>
 #include <vector>
 
+/**
+ * @brief Prints the managed string, or a message if the pointer is null.
+ * @param pStr Shared pointer to the string. Taking it by const reference avoids a reference-count update.
+ */
 void printString(const std::shared_ptr<std::string> &pStr)
 {
     if (pStr)

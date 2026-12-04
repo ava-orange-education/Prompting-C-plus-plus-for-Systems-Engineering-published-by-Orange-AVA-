@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_for_each_discount.cpp
+ * @brief Applies a 10 % discount to every product with @c std::for_each.
+ */
 // sample_for_each_discount.cpp
 // Demonstrates using std::for_each to apply a discount to each product in a vector
 #include <algorithm>
@@ -22,12 +26,19 @@
 #include <string>
 #include <vector>
 
+/** @brief An inventory item with a name and a price. */
 struct Product
 {
+    /// Product name.
     std::string name;
+    /// Unit price in dollars.
     double price;
 };
 
+/**
+ * @brief Reduces the product's price by 10 % and logs the new price.
+ * @param[in,out] product Product to discount.
+ */
 void applyDiscount(Product &product)
 {
     constexpr double discountRate = 0.10; // 10% discount
@@ -35,6 +46,10 @@ void applyDiscount(Product &product)
     std::cout << "Discounted price for " << product.name << ": $" << product.price << '\n';
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<Product> inventory{

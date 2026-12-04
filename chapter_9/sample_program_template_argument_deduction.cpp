@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_template_argument_deduction.cpp
+ * @brief Shows how explicit template arguments interact with implicit conversions and narrowing assignments.
+ */
 // sample_program_with_function_template.cpp
 // A simple C++ program that uses a function template to add different data types.
 #include <cstdint>
@@ -24,11 +28,22 @@
 // T is a placeholder for any data type
 // The compiler generates the appropriate function based on the type used
 // when the function is called.
+/**
+ * @brief Adds two values of the same type.
+ * @tparam T Operand type; it must support @c operator+.
+ * @param a First operand.
+ * @param b Second operand.
+ * @return @p a + @p b.
+ */
 template <typename T> T add(T a, T b)
 {
     return a + b;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     uint8_t x1 = add<int>(10, 5.3);     // Instantiates add<uint8_t>

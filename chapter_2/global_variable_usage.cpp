@@ -15,13 +15,25 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file global_variable_usage.cpp
+ * @brief Shows how to declare a global variable and read it from a function.
+ */
 // global_variable_usage.cpp
 #include <iostream>
+/// A global variable that any function in the program can use.
 int globalVar = 100; // global variable
+/**
+ * @brief Prints the value of ::globalVar.
+ */
 void useGlobal()
 {
     std::cout << "Value of globalVar: " << globalVar << "\n";
 }
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     useGlobal();

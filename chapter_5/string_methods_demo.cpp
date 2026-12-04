@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file string_methods_demo.cpp
+ * @brief Shows common @c std::string member functions: length, append, find, replace, substr, clear and empty.
+ */
 
 // string_methods_demo.cpp
 // Demonstrates common methods on std::string
@@ -22,6 +26,10 @@
 #include <iostream>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::string sentence = "Modern C++";

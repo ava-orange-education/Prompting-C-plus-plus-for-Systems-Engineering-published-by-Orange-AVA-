@@ -15,32 +15,57 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file unit_converter_with_recursive.cpp
+ * @brief A menu-driven unit converter for distance and temperature.
+ */
 
 // unit_converter_with_recursive.cpp
 // This program provides a menu for converting between different units, including a recursive conversion option.
 #include <iostream>
 
 // Function declarations for unit conversions
+/**
+ * @brief Converts kilometres to miles.
+ * @param km Distance in kilometres.
+ * @return Distance in miles.
+ */
 double kmToMiles(double km)
 {
     return km * 0.621371;
 }
 
+/**
+ * @brief Converts miles to kilometres.
+ * @param miles Distance in miles.
+ * @return Distance in kilometres.
+ */
 double milesToKm(double miles)
 {
     return miles * 1.60934;
 }
 
+/**
+ * @brief Converts degrees Celsius to degrees Fahrenheit.
+ * @param celsius Temperature in °C.
+ * @return Temperature in °F.
+ */
 double celsiusToFahrenheit(double celsius)
 {
     return (celsius * 9.0 / 5.0) + 32;
 }
 
+/**
+ * @brief Converts degrees Fahrenheit to degrees Celsius.
+ * @param fahrenheit Temperature in °F.
+ * @return Temperature in °C.
+ */
 double fahrenheitToCelsius(double fahrenheit)
 {
     return (fahrenheit - 32) * 5.0 / 9.0;
 }
 
+/** @brief Prints the conversion menu and the prompt for a choice. */
 void displayMenu()
 {
     std::cout << "\nUnit Converter Menu:\n";
@@ -52,6 +77,10 @@ void displayMenu()
     std::cout << "Enter your choice (1-5): ";
 }
 
+/**
+ * @brief Program entry point. Runs the menu loop until the user chooses Exit.
+ * @return 0 on success.
+ */
 int main()
 {
     int choice;

@@ -15,6 +15,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file data_race_demo.cpp
+ * @brief Shows a data race: two threads increment an unsynchronised counter.
+ * @warning Undefined behaviour; the final count is usually below 200000.
+ * @see mutex_lock_guard_demo.cpp for the fix.
+ */
 // data_race_demo.cpp
 // This code demonstrates a data race condition in C++17.
 // Two threads increment a shared counter variable
@@ -22,8 +28,10 @@
 #include <iostream>
 #include <thread>
 
+/// Shared counter with no synchronisation.
 int counter = 0;
 
+/** @brief Increments ::counter 100000 times without a lock. */
 void worker()
 {
     for (int i = 0; i < 100000; ++i)
@@ -32,6 +40,10 @@ void worker()
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     std::thread t1(worker);

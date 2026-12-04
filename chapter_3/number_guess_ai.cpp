@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file number_guess_ai.cpp
+ * @brief An AI-generated number guessing game (1-100) that counts attempts.
+ */
 
 // Write a C++ number guessing game between 1 and 100
 // number_guess_ai.cpp
@@ -23,6 +27,10 @@
 #include <ctime>
 #include <iostream>
 
+/**
+ * @brief Program entry point. Loops until the user guesses the random number.
+ * @return 0 on success.
+ */
 int main()
 {
     srand(static_cast<unsigned int>(time(0))); // Seed for random number generation

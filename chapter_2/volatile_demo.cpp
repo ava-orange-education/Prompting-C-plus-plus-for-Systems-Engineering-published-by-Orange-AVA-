@@ -15,11 +15,22 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file volatile_demo.cpp
+ * @brief Shows the @c volatile qualifier on a flag polled in a loop.
+ * @note @c volatile is not a synchronisation mechanism; use @c std::atomic for inter-thread flags.
+ * Because nothing here clears the flag, the loop runs until the process is stopped.
+ */
 // volatile_demo.cpp
 #include <chrono>
 #include <iostream>
 #include <thread>
+/// Loop-control flag; @c volatile stops the compiler from caching its value.
 volatile bool running = true; // Assume another thread sets running = false
+/**
+ * @brief Program entry point. Polls ::running once per second.
+ * @return 0 once the flag becomes false.
+ */
 int main()
 {
     std::cout << "System running: " << running << "\n";

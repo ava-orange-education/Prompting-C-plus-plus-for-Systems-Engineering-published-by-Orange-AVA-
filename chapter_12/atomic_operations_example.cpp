@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file atomic_operations_example.cpp
+ * @brief Uses @c std::atomic for a lock-free counter and a release/acquire flag shared by several threads.
+ */
 // atomic_operations_example.cpp
 // This code demonstrates the use of std::atomic in C++17.
 // Multiple threads increment a shared atomic counter safely
@@ -24,9 +28,12 @@
 #include <thread>
 #include <vector>
 
+/// Shared counter, incremented atomically by every worker.
 std::atomic<int> counter{ 0 };
+/// Set by worker 4 with release ordering; read by main with acquire ordering.
 std::atomic<bool> flag{ false };
 
+/** @brief Increments ::counter. Worker 4 also sets ::flag. @param id Worker index. */
 void worker(int id)
 {
     // Increment the shared counter atomically
@@ -39,6 +46,10 @@ void worker(int id)
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Main: Starting atomic counter example.\n";

@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file wrong_catch_order.cpp
+ * @brief Shows that a base-class catch placed first hides a later derived-class handler.
+ * @see correct_catch_order.cpp
+ */
 // wrong_catch_order.cpp
 // Purpose: Demonstrate that placing a base-class catch
 //          before a derived-class catch hides the specific handler.
@@ -22,6 +27,10 @@
 #include <iostream>
 #include <stdexcept>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     try

@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file array_traversal.cpp
+ * @brief Traverses a C-style array with an index-based @c for loop.
+ */
 
 // array_traversal.cpp
 // This program demonstrates how to traverse an array and print its elements using indexing in C++.
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int arr[5] = {10, 20, 30, 40, 50};

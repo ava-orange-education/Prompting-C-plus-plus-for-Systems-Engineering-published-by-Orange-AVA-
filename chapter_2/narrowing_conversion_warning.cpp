@@ -15,8 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file narrowing_conversion_warning.cpp
+ * @brief Shows that brace initialisation rejects (or warns about) narrowing a double to an int.
+ */
 // narrowing_conversion_warning.cpp
 #include <iostream>
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int x{4.2}; // Narrowing conversion warning

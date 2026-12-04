@@ -15,8 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file syntax_error_missing_semicolon.cpp
+ * @brief Shows a compile error caused by a missing semicolon.
+ * @note This file intentionally does not compile.
+ */
 // syntax_error_missing_semicolon.cpp
 #include <iostream>
+/**
+ * @brief Program entry point containing the deliberate syntax error.
+ */
 int main()
 {
     std::cout << "Hello" // Missing semicolon

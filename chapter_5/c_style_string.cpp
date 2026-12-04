@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file c_style_string.cpp
+ * @brief Prints a C-style string with @c std::cout and by walking the characters up to the null terminator.
+ */
 
 // c_style_string.cpp
 // This program demonstrates the use of C-style strings in C++.
 // It shows how to print a C-style string using std::cout and manual traversal.
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     char name[] = "Alice";

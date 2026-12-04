@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_multimap_student_courses.cpp
+ * @brief Stores several courses per student in a @c std::multimap and retrieves them with @c equal_range().
+ */
 // sample_multimap_student_courses.cpp
 // This program demonstrates the use of a multimap to store multiple courses for each student.
 #include <iostream>
 #include <map>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::multimap<std::string, std::string> studentCourses;

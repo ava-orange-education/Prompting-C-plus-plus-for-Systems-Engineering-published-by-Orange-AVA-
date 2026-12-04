@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file modular_example.cpp
+ * @brief Splits a program into small single-purpose functions (input, validate, process, display).
+ * @see non_modular.cpp for the monolithic version.
+ */
 
 // modular_example.cpp
 // Demonstrates modular decomposition using separate functions.
@@ -22,6 +27,10 @@
 #include <iostream>
 
 // Gets user input
+/**
+ * @brief Prompts for and reads an integer.
+ * @param[out] value Receives the value entered by the user.
+ */
 void getInput(int &value)
 {
     std::cout << "Enter a positive integer: ";
@@ -29,23 +38,41 @@ void getInput(int &value)
 }
 
 // Validates the input
+/**
+ * @brief Checks whether the input is valid.
+ * @param value Value to check.
+ * @return @c true if @p value is positive.
+ */
 bool validateInput(int value)
 {
     return value > 0;
 }
 
 // Processes the input (e.g., doubles the value)
+/**
+ * @brief Processes the input by doubling it.
+ * @param value Validated input.
+ * @return @p value * 2.
+ */
 int processValue(int value)
 {
     return value * 2;
 }
 
 // Displays the result
+/**
+ * @brief Prints the processed result.
+ * @param result Value to print.
+ */
 void displayResult(int result)
 {
     std::cout << "Processed result: " << result << "\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success, 1 on invalid input.
+ */
 int main()
 {
     int input;

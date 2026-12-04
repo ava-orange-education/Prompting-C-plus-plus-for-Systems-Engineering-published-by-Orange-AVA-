@@ -15,14 +15,25 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file static_variable_lifetime.cpp
+ * @brief Shows that a @c static local variable lasts for the whole program.
+ */
 // static_variable_lifetime.cpp
 #include <iostream>
+/**
+ * @brief Increments a static counter and prints its new value.
+ */
 void testStatic()
 {
     static int counter = 0;
     counter++;
     std::cout << counter << "\n";
 }
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     testStatic(); // Outputs 1

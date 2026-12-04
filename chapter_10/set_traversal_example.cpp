@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file set_traversal_example.cpp
+ * @brief Traverses a @c std::set, which always visits elements in sorted order.
+ */
 // set_traversal_example.cpp
 // This program demonstrates how to traverse a set of user IDs and print them in sorted order.
 #include <iostream>
 #include <set>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::set<std::string> userIDs

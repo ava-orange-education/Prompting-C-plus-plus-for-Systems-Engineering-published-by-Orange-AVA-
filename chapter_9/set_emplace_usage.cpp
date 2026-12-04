@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file set_emplace_usage.cpp
+ * @brief Constructs an element directly inside a @c std::set with @c emplace().
+ */
 // set_emplace_usage.cpp
 // This program demonstrates the use of emplace to construct elements directly in a set.
 #include <iostream>
 #include <set>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main() {
     std::set<std::string> userIDs;
 

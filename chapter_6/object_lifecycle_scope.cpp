@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file object_lifecycle_scope.cpp
+ * @brief Shows that constructors and destructors run as objects enter and leave nested scopes (RAII).
+ */
 // object_lifecycle_scope.cpp
 // This file demonstrates the lifecycle of objects in C++ using constructors and destructors.
 // It shows how objects can be created and destroyed automatically when they go out of scope.
@@ -22,6 +26,7 @@
 #include <iostream>
 #include <string>
 
+/** @brief A simulated database connection that "connects" when constructed and "disconnects" when destroyed. */
 class DatabaseConnection
 {
   private:
@@ -29,23 +34,30 @@ class DatabaseConnection
 
   public:
     // Constructor
+    /** @brief Opens the simulated connection. @param name Database name. */
     DatabaseConnection(const std::string &name) : dbName(name)
     {
         std::cout << "[ctor] Connecting to database: " << dbName << "\n";
     }
 
     // Destructor
+    /** @brief Closes the simulated connection. */
     ~DatabaseConnection()
     {
         std::cout << "[dtor] Disconnecting from database: " << dbName << "\n";
     }
 
+    /** @brief Simulates running a query. @param sql Query text. */
     void query(const std::string &sql)
     {
         std::cout << "Executing query on " << dbName << ": " << sql << "\n";
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Program start\n";

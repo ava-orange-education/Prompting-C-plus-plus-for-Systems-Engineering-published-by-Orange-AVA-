@@ -15,21 +15,31 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file FinalSpecifierExample.cpp
+ * @brief Shows the @c final specifier, which stops a class from being inherited.
+ */
 // FinalSpecifierExample.cpp
 // Demonstrates how the 'final' specifier prevents further inheritance
 
 #include <iostream>
 #include <string>
 
+/** @brief A music player that cannot be used as a base class. */
 class MusicPlayer final // No other class can inherit from this
 {
   public:
+    /** @brief Plays a file. @param filename File to play. */
     void play(const std::string &filename) const
     {
         std::cout << "Playing " << filename << " using MusicPlayer\n";
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     MusicPlayer player;

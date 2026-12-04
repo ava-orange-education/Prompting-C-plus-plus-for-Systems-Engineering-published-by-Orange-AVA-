@@ -15,6 +15,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/** @brief Placeholder class showing where public, private and protected members go. */
+/**
+ * @file class_syntax.cpp
+ * @brief Skeleton showing the general syntax of a class definition and its access specifiers.
+ * @note Not a complete program; it has no @c main.
+ */
 class ClassName
 {
   public:

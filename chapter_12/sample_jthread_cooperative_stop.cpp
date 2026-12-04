@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_jthread_cooperative_stop.cpp
+ * @brief Cooperative cancellation: a @c std::jthread worker checks a @c std::stop_token.
+ * @note Requires C++20.
+ */
 // sample_jthread_cooperative_stop.cpp
 // This code demonstrates the use of std::jthread with cooperative stopping.
 // The worker function checks for stop requests and exits gracefully when a stop is requested.
@@ -22,6 +27,10 @@
 #include <iostream>
 #include <thread>
 
+/**
+ * @brief Prints up to 100 messages, stopping early if a stop is requested.
+ * @param stop Token signalled by the @c std::jthread destructor.
+ */
 void worker(std::stop_token stop)
 {
     int count = 100;
@@ -32,6 +41,10 @@ void worker(std::stop_token stop)
     }
 }
 
+/**
+ * @brief Program entry point. Lets the worker run for about 100 ms; the @c jthread destructor then requests a stop and joins.
+ * @return 0 on success.
+ */
 int main()
 {
     std::jthread mythread{ worker };

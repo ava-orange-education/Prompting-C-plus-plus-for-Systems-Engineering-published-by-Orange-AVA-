@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file temperature_check_simple.cpp
+ * @brief An @c if/else that classifies a temperature as "Hot" (above 30 °C) or "Not hot".
+ */
 
 // temperature_check_simple.cpp
 // This program checks if the entered temperature is above 30 degrees Celsius.
 #include <iostream>
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int temperature;

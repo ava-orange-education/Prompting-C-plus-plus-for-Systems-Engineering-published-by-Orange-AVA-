@@ -15,10 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file bank_account_ai.cpp
+ * @brief AI-generated BankAccount class whose deposit and withdraw operations are checked with exceptions.
+ */
 // Create a C++ class for a BankAccount with deposit, withdraw, and balance-check methods
 #include <iostream>
 #include <stdexcept>
 
+/**
+ * @brief A simple bank account holding a non-negative balance.
+ */
 class BankAccount
 {
   private:
@@ -26,6 +33,11 @@ class BankAccount
 
   public:
     // Constructor to initialize the account with a starting balance
+    /**
+     * @brief Opens an account with a starting balance.
+     * @param initial_balance Opening balance.
+     * @throws std::invalid_argument if @p initial_balance is negative.
+     */
     BankAccount(double initial_balance) : balance(initial_balance)
     {
         if (initial_balance < 0)
@@ -35,6 +47,11 @@ class BankAccount
     }
 
     // Method to deposit money into the account
+    /**
+     * @brief Adds money to the account.
+     * @param amount Amount to deposit.
+     * @throws std::invalid_argument if @p amount is not positive.
+     */
     void deposit(double amount)
     {
         if (amount <= 0)
@@ -45,6 +62,12 @@ class BankAccount
     }
 
     // Method to withdraw money from the account
+    /**
+     * @brief Removes money from the account.
+     * @param amount Amount to withdraw.
+     * @throws std::invalid_argument if @p amount is not positive.
+     * @throws std::out_of_range if @p amount exceeds the current balance.
+     */
     void withdraw(double amount)
     {
         if (amount <= 0)
@@ -59,6 +82,7 @@ class BankAccount
     }
 
     // Method to check the current balance
+    /** @brief Returns the current balance. */
     double getBalance() const
     {
         return balance;
@@ -66,6 +90,10 @@ class BankAccount
 };
 
 // Example usage
+/**
+ * @brief Program entry point. Runs deposits and withdrawals, including one overdraft attempt that throws.
+ * @return 0 on success.
+ */
 int main()
 {
     try

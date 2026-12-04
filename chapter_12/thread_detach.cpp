@@ -15,12 +15,21 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file thread_detach.cpp
+ * @brief Shows a detached thread that keeps running after its @c std::thread object is destroyed.
+ * @warning Runs forever; stop it with Ctrl+C.
+ */
 // thread_detach.cpp 
 // Demonstrates the behavior of std::thread when not detached or joined.
 #include <iostream>
 #include <thread>
 #include <chrono>
 
+/**
+ * @brief Program entry point.
+ * @return Never returns.
+ */
 int main()
 {
     {

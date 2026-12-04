@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file std_array_traversal.cpp
+ * @brief Accesses @c std::array elements with @c operator[] and @c at(), then traverses the array.
+ */
 
 // std_array_access.cpp
 // This program demonstrates how to access elements in a std::array in C++.
@@ -23,6 +27,10 @@
 #include <array>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::array<int, 5> numbers = {10, 20, 30, 40, 50};

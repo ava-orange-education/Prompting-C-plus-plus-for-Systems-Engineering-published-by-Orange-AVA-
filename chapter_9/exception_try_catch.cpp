@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file exception_try_catch.cpp
+ * @brief Basic @c try / @c catch: a failed file open is reported by throwing an exception.
+ */
 // exception_try_catch.cpp
 // A simple C++ program demonstrating exception handling with try and catch blocks.
 
@@ -22,6 +26,11 @@
 #include <iostream>
 #include <stdexcept>
 
+/**
+ * @brief Opens a file for reading.
+ * @param fileName Path of the file to open.
+ * @throws std::runtime_error if the file cannot be opened.
+ */
 void readFile(const std::string &fileName)
 {
     std::ifstream file(fileName);
@@ -36,6 +45,10 @@ void readFile(const std::string &fileName)
     // Simulate file processing (e.g., reading content)
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     try

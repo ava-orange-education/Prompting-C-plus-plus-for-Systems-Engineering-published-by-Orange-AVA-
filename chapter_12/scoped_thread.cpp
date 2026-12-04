@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file scoped_thread.cpp
+ * @brief An RAII wrapper that joins its @c std::thread on destruction (a C++17 stand-in for @c std::jthread).
+ */
 // scoped_thread.cpp
 // This code demonstrates a scoped thread wrapper in C++17.
 // The scoped_thread class ensures that the thread is joined
@@ -24,15 +28,18 @@
 #include <thread>
 #include <utility>
 
+/** @brief Move-only owner of a @c std::thread that joins it automatically when destroyed. */
 class scoped_thread
 {
     std::thread t;
 
   public:
+    /** @brief Takes ownership of a running thread. @param thread Thread to manage. */
     explicit scoped_thread(std::thread thread) : t(std::move(thread))
     {
     }
 
+    /** @brief Joins the thread if it is still joinable. */
     ~scoped_thread()
     {
         if (t.joinable())
@@ -47,6 +54,7 @@ class scoped_thread
     scoped_thread &operator=(scoped_thread &&) = default;
 };
 
+/** @brief Prints three progress messages, 400 ms apart. */
 void worker()
 {
     for (int i = 0; i < 3; ++i)
@@ -56,6 +64,10 @@ void worker()
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     {

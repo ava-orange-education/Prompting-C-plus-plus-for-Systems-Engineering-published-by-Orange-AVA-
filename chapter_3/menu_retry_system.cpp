@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file menu_retry_system.cpp
+ * @brief A @c do...while menu that re-prompts after invalid input until the user plays or exits.
+ */
 
 // menu_retry_system.cpp
 // This program implements a retry system for a menu selection
 // It allows the user to retry entering a valid choice until they choose to exit
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int choice;

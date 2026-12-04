@@ -15,9 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file main.cpp
+ * @brief Demo of SharedLogFile (refined-prompt version): two threads write to one log file.
+ */
 #include "SharedLogFile.hpp"
 #include <thread>
 
+/**
+ * @brief Program entry point. Writes from two threads and from main, then flushes.
+ * @return 0 (implicit return from @c main).
+ */
 int main() {
   SharedLogFile::Options opts;
   opts.bufferedBytes = 128 * 1024;

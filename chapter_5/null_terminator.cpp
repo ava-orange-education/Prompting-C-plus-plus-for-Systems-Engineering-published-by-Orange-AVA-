@@ -15,9 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file null_terminator.cpp
+ * @brief Shows that @c sizeof a string-literal-initialised @c char array includes the null terminator.
+ */
 
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     char name[] = "Alice";

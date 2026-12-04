@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file exception_sample_program_new_bad_alloc.cpp
+ * @brief Catches the @c std::bad_alloc thrown when a very large @c new[] fails.
+ */
 // sample_program_new_bad_alloc.cpp
 #include <iostream>
 #include <new>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     try

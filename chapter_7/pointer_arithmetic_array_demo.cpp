@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file pointer_arithmetic_array_demo.cpp
+ * @brief Shows pointer increment, offset, traversal and pointer subtraction on an array.
+ */
 // pointer_arithmetic_array_demo.cpp
 // Demonstrates pointer arithmetic in C++ with detailed examples
 
 #include <cstddef> // for std::ptrdiff_t
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int arr[4] = {10, 20, 30, 40};

@@ -15,30 +15,42 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file virtual_dispatch.cpp
+ * @brief Shows virtual dispatch: a call through a base pointer runs the derived implementation.
+ */
 // virtual_dispatch.cpp
 #include <iostream>
 #include <memory>
 
+/** @brief Polymorphic base class with a virtual @c withdraw. */
 class Account
 {
   public:
     virtual ~Account() = default; // virtual destructor for safety
 
+    /** @brief Base withdraw implementation. @param amount Amount to withdraw. */
     virtual void withdraw(double amount) // virtual function
     {
         std::cout << "Account::withdraw: " << amount << '\n';
     }
 };
 
+/** @brief Derived class whose @c withdraw overrides the base version (implicitly, with no @c override keyword). */
 class SavingsAccount : public Account
 {
   public:
+    /** @brief Derived withdraw implementation. @param amount Amount to withdraw. */
     void withdraw(double amount) // redefines base version
     {
         std::cout << "SavingsAccount::withdraw: " << amount << '\n';
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::unique_ptr<Account> basePtr = std::make_unique<SavingsAccount>();

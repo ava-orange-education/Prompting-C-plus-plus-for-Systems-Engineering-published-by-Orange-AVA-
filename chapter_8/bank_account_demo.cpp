@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file bank_account_demo.cpp
+ * @brief Uses the Account / SavingsAccount hierarchy defined in base_class.h and derived_class.h.
+ */
 // bank_account_demo.cpp
 // Demonstrates usage of the Account and SavingsAccount classes
 #include "derived_class.h"
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     SavingsAccount mySavings(500.00); // start with an initial balance of 500

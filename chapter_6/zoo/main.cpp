@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file main.cpp
+ * @brief Entry point of the zoo project. Creates animals and prints their details and sounds.
+ */
 // main.cpp
 // This file serves as the entry point for the zoo application.
 // It creates instances of different animals and displays their information and sounds.
 #include "animal.h"
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     Lion lion("Leo");

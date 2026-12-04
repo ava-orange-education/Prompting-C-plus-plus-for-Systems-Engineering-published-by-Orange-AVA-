@@ -15,11 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file file1.cpp
+ * @brief Defines a global variable and a function used from file2.cpp (external linkage demo).
+ * @see file2.cpp
+ */
 // file1.cpp
 #include <iostream>
 
+/// Global counter with external linkage, shared with file2.cpp.
 int sharedCount = 42; // Definition
 
+/**
+ * @brief Prints the current value of ::sharedCount.
+ */
 void showSharedCount()
 {
     std::cout << "Shared Count: " << sharedCount << "\n";

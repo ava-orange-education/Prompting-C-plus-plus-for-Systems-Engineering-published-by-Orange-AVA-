@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file fibonacci_recursive.cpp
+ * @brief A recursive Fibonacci function, used to trace recursive calls.
+ */
 
 // fibonacci_recursive.cpp
 // Demonstrates recursion and helps trace execution for debugging.
@@ -22,6 +26,11 @@
 #include <iostream>
 
 // Recursive function to compute the nth Fibonacci number
+/**
+ * @brief Computes the @p n th Fibonacci number with naive (exponential-time) recursion.
+ * @param n Index into the sequence (0-based, non-negative).
+ * @return F(@p n), where F(0) = 0 and F(1) = 1.
+ */
 unsigned long long fibonacci(int n)
 {
     if (n <= 1)
@@ -29,6 +38,10 @@ unsigned long long fibonacci(int n)
     return fibonacci(n - 1) + fibonacci(n - 2); // Recursive case
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success, 1 if the input is negative.
+ */
 int main()
 {
     int n;

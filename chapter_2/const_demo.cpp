@@ -15,9 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file const_demo.cpp
+ * @brief Shows a @c const variable that cannot be changed after it is initialised.
+ */
 // const_demo.cpp
 #include <iostream>
 
+/**
+ * @brief Program entry point. Prints a @c const value of PI.
+ * @return 0 on success.
+ */
 int main()
 {
     const float PI = 3.14159f;

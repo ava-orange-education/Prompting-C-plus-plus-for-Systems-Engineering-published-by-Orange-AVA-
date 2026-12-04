@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file shared_mutex_cache.cpp
+ * @brief A reader-writer lock: @c std::shared_mutex allows concurrent readers and one exclusive writer.
+ */
 // shared_mutex_cache.cpp
 // This code demonstrates the use of std::shared_mutex in C++17.
 // Multiple reader threads can access the cache concurrently,
@@ -28,9 +32,11 @@
 #include <thread>
 #include <vector>
 
+/// Reader-writer lock that guards ::cache.
 std::shared_mutex smtx;
 std::map<std::string, int> cache = { { "alpha", 1 }, { "beta", 2 }, { "gamma", 3 } };
 
+/** @brief Reads the whole cache while holding a shared lock. @param id Reader index used in output. */
 void reader(int id)
 {
     std::shared_lock<std::shared_mutex> lock(smtx); // Multiple readers allowed
@@ -43,6 +49,7 @@ void reader(int id)
     std::cout << "Reader " << id << " finished reading.\n";
 }
 
+/** @brief Adds and updates cache entries while holding an exclusive lock. */
 void writer()
 {
     std::unique_lock<std::shared_mutex> lock(smtx); // Exclusive write
@@ -53,6 +60,10 @@ void writer()
     std::cout << "Writer finished updating.\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Main: Starting readers and writer.\n";

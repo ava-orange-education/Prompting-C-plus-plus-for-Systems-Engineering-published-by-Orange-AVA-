@@ -15,16 +15,30 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file function_invocation.cpp
+ * @brief Shows how to call a function with literal arguments.
+ */
 // function_invocation.cpp
 // This program demonstrates the invocation of a function that calculates the area of a rectangle.
 #include <iostream>
 
 // Function to calculate area
+/**
+ * @brief Calculates the area of a rectangle.
+ * @param length Rectangle length.
+ * @param width Rectangle width.
+ * @return @p length * @p width.
+ */
 double calculateArea(double length, double width)
 {
     return length * width;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Function invocation with arguments

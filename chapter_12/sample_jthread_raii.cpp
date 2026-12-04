@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_jthread_raii.cpp
+ * @brief Shows that @c std::jthread joins automatically when it goes out of scope (RAII).
+ * @note Requires C++20.
+ */
 // sample_jthread_raii.cpp
 // This code demonstrates the use of std::jthread.
 // The std::jthread class automatically joins the thread
@@ -23,6 +28,7 @@
 #include <iostream>
 #include <thread>
 
+/** @brief Prints a greeting eight times. */
 void worker()
 {
     int count = 8;
@@ -33,6 +39,10 @@ void worker()
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::jthread mythread{ worker };

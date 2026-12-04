@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file non_modular.cpp
+ * @brief The same logic as modular_example.cpp, written as a single monolithic @c main.
+ */
 
 // non_modular.cpp
 // Demonstrates a monolithic function with no logical separation.
 
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success, 1 on invalid input.
+ */
 int main()
 {
     int input;

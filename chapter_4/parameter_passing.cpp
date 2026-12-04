@@ -15,26 +15,46 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file parameter_passing.cpp
+ * @brief Compares passing arguments by value, by reference and by pointer.
+ */
 
 // parameter_passing.cpp
 // This program demonstrates different methods of parameter passing in C++.
 #include <iostream>
 
+/**
+ * @brief Increments a copy; the caller's variable is unchanged.
+ * @param x Copy of the caller's value.
+ */
 void byValue(int x)
 {
     x++;
 }
 
+/**
+ * @brief Increments the caller's variable through a reference.
+ * @param[in,out] x Variable to increment.
+ */
 void byReference(int &x)
 {
     x++;
 }
 
+/**
+ * @brief Increments the caller's variable through a pointer.
+ * @param[in,out] x Pointer to the variable to increment (must not be null).
+ */
 void byPointer(int *x)
 {
     (*x)++;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int a = 5, b = 5, c = 5;

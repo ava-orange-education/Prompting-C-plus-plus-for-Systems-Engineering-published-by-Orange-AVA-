@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file do_while_basic_example.cpp
+ * @brief Shows that a @c do...while loop body always runs at least once.
+ */
 
 // do_while_basic_example.cpp
 // This program demonstrates how a do...while loop executes at least once
 
 #include <iostream>
 
+/**
+ * @brief Program entry point. Keeps prompting until the number entered is greater than 10.
+ * @return 0 on success.
+ */
 int main()
 {
     int number;

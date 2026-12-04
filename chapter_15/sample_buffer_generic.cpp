@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_buffer_generic.cpp
+ * @brief Generic hosted-environment sort with @c std::vector, which hides a dependency on heap allocation.
+ * @see sample_buffer_freestanding.cpp
+ */
 // sample_buffer_generic.cpp
 // This approach assumes a hosted environment.
 // Demonstrates a hidden risk of using dynamic memory allocation in generic code
@@ -22,6 +27,7 @@
 #include <vector>
 #include <algorithm>
 
+/** @brief Sorts readings into ascending order with @c std::sort. @param[in,out] readings Readings to sort. */
 void sortSensorReadings(std::vector<double>& readings)
 {
     // Hidden risk: std::vector allocates on the heap.
@@ -29,6 +35,10 @@ void sortSensorReadings(std::vector<double>& readings)
     std::sort(readings.begin(), readings.end());
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<double> data = {45.2, 12.5, 88.7, 32.1};

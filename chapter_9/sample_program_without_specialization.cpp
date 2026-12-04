@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_without_specialization.cpp
+ * @brief Class template without specialization: @c sizeof gives misleading results for @c std::string.
+ * @see sample_program_full_specialization.cpp
+ */
 // sample_program_without_specialization.cpp
 // A simple C++ program that demonstrates a class template without specialization.
 // This program defines a class template MyData that can hold a value of any type
@@ -22,12 +27,18 @@
 #include <iostream>
 #include <string>
 
+/**
+ * @brief Holds a value and reports its storage size.
+ * @tparam T Stored type.
+ */
 template<typename T>
 class MyData
 {
 public:
+    /** @brief Stores a copy of @p val. @param val Value to store. */
     explicit MyData(const T& val) : data{val} {}
 
+    /** @brief Returns @c sizeof(T). For @c std::string this is the object size, not the text length. */
     std::size_t getMyDataSize() const
     {
         return sizeof(data);
@@ -37,6 +48,10 @@ private:
     T data;
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     MyData<int> d1(10);

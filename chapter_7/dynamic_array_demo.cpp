@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file dynamic_array_demo.cpp
+ * @brief Allocates, uses and frees a heap array with @c new[] and @c delete[].
+ */
 // dynamic_array_demo.cpp
 // Demonstrates dynamic array allocation in C++
 // This example shows how to allocate, use, and free a dynamic array
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Allocate an array of 5 integers on the heap

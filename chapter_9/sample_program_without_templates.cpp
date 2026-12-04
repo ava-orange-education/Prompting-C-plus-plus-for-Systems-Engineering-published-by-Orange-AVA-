@@ -15,27 +15,38 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_without_templates.cpp
+ * @brief Duplicated type-specific functions, written without templates for comparison.
+ */
 // sample_program_without_templates.cpp
 // A simple C++ program that defines functions for different data types without using templates.
 
 #include <cstdint>
 #include <iostream>
 
+/** @brief Adds two 8-bit unsigned integers. @param a First operand. @param b Second operand. @return @p a + @p b (truncated to 8 bits). */
 uint8_t add_uint8(uint8_t a, uint8_t b)
 {
     return a + b;
 }
 
+/** @brief Adds two 16-bit unsigned integers. @param a First operand. @param b Second operand. @return @p a + @p b (truncated to 16 bits). */
 uint16_t add_uint16(uint16_t a, uint16_t b)
 {
     return a + b;
 }
 
+/** @brief Adds two floats. @param a First operand. @param b Second operand. @return @p a + @p b. */
 float add_float(float a, float b)
 {
     return a + b;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     uint8_t x1 = add_uint8(10, 20);

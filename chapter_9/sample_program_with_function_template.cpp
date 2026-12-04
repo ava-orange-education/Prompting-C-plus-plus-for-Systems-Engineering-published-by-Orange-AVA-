@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_with_function_template.cpp
+ * @brief Replaces three type-specific add functions with a single function template.
+ */
 // sample_program_with_function_template.cpp
 // A simple C++ program that uses a function template to add different data types.
 #include <cstdint>
@@ -24,11 +28,22 @@
 // T is a placeholder for any data type
 // The compiler generates the appropriate function based on the type used
 // when the function is called.
+/**
+ * @brief Adds two values of the same type.
+ * @tparam T Operand type; it must support @c operator+.
+ * @param a First operand.
+ * @param b Second operand.
+ * @return @p a + @p b.
+ */
 template <typename T> T add(T a, T b)
 {
     return a + b;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     uint8_t x1 = add<uint8_t>(10, 20);       // Instantiates add<uint8_t>

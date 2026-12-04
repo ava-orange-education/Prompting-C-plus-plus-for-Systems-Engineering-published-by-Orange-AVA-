@@ -15,10 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file stack_vs_heap_allocation.cpp
+ * @brief Compares the lifetime of stack (automatic) memory with heap (dynamic) memory.
+ */
 // stack_vs_heap_allocation.cpp
 #include <iostream>
 
 // Stack allocation: memory is automatically released when the function exits
+/**
+ * @brief Creates and prints a local variable that is released automatically when the function returns.
+ */
 void useStackMemory()
 {
     int stackValue = 10;
@@ -26,12 +33,20 @@ void useStackMemory()
 }
 
 // Heap allocation: memory remains valid after the function returns
+/**
+ * @brief Allocates an int on the heap, initialised to 20.
+ * @return Pointer to the new int. The caller owns it and must @c delete it.
+ */
 int *allocateHeapMemory()
 {
     int *heapValue = new int(20); // Allocate on heap
     return heapValue;             // Return pointer to allocated heap memory
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     useStackMemory(); // Variable created and destroyed inside the function

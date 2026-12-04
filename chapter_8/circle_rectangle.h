@@ -1,3 +1,7 @@
+/**
+ * @file circle_rectangle.h
+ * @brief Concrete Shape implementations: Circle and Rectangle.
+ */
 // circle_rectangle.h
 // Derived classes Circle and Rectangle implementing Shape
 
@@ -6,9 +10,11 @@
 
 #include "shape.h"
 
+/** @brief A circle defined by its radius. */
 class Circle : public Shape
 {
   public:
+    /** @brief Constructs a circle. @param r Radius. */
     Circle(double r) : radius(r)
     {
     }
@@ -22,9 +28,11 @@ class Circle : public Shape
     double radius;
 };
 
+/** @brief A rectangle defined by its width and height. */
 class Rectangle : public Shape
 {
   public:
+    /** @brief Constructs a rectangle. @param w Width. @param h Height. */
     Rectangle(double w, double h) : width(w), height(h)
     {
     }

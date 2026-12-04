@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file array_reversal_ai.cpp
+ * @brief AI-generated program that reverses a @c std::array with @c std::reverse.
+ */
 
 // array_reversal_ai.cpp
 // This program demonstrates how to reverse an array using std::reverse from the C++ Standard Library.
@@ -23,6 +27,10 @@
 #include <array>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::array<int, 5> data = {1, 2, 3, 4, 5};

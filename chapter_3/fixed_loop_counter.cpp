@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file fixed_loop_counter.cpp
+ * @brief A @c while loop with a counter that runs exactly five times.
+ */
 
 // fixed_loop_counter.cpp
 // This program demonstrates a fixed loop counter that prints numbers from 0 to 4
 // It uses a while loop with a fixed condition to ensure it runs exactly 5 times
 #include <iostream>
 
+/**
+ * @brief Program entry point. Prints 0 to 4.
+ * @return 0 on success.
+ */
 int main()
 {
     int i = 0;

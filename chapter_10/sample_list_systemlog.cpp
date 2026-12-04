@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_list_systemlog.cpp
+ * @brief Manages a system log with @c std::list: push_back, push_front, pop_front, and erase while iterating.
+ */
 // sample_list_systemlog.cpp
 #include <iostream>
 #include <list>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::list<std::string> systemLog{"System boot complete", "Network initialised", "User login detected"};

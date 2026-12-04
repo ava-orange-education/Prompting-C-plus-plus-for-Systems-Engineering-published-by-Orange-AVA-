@@ -15,17 +15,31 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_map_custom_comparator_insert.cpp
+ * @brief Uses a @c std::map with a function-pointer comparator to order keys in descending order.
+ */
 // sample_map_custom_comparator_insert.cpp
 #include <iostream>
 #include <map>
 #include <string>
 
 // Comparator for descending order of popularity scores
+/**
+ * @brief Strict weak ordering that sorts higher scores first.
+ * @param lhs Left score.
+ * @param rhs Right score.
+ * @return @c true if @p lhs > @p rhs.
+ */
 bool comparePopularity(int lhs, int rhs)
 {
     return lhs > rhs; // higher score appears first
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // std::map with custom comparator

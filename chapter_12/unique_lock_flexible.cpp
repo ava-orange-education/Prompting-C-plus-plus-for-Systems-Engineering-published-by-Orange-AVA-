@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file unique_lock_flexible.cpp
+ * @brief Uses @c std::unique_lock with @c std::defer_lock to lock only when needed and unlock manually.
+ */
 // unique_lock_flexible.cpp
 // This code demonstrates the flexible locking capabilities of std::unique_lock in C++17.
 // A worker thread conditionally acquires a lock based on a shared flag
@@ -25,10 +29,14 @@
 #include <mutex>
 #include <thread>
 
+/// Mutex that guards ::shared_counter.
 std::mutex mtx;
+/// Counter updated by the worker inside the critical section.
 int shared_counter = 0;
+/// Flag that decides whether the worker enters the critical section.
 std::atomic<bool> enable_update{false};
 
+/** @brief Locks and updates the counter only if updates are enabled. */
 void worker_thread()
 {
     std::unique_lock<std::mutex> lock(mtx, std::defer_lock); // Lock deferred
@@ -51,6 +59,10 @@ void worker_thread()
     std::cout << "Worker: Lock released after update.\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Main: Preparing system...\n";

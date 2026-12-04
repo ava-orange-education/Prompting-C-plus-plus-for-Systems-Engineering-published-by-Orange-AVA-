@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_exception_rethrow.cpp
+ * @brief Logs an exception locally, then rethrows it to the caller with @c throw;.
+ */
 // sample_program_exception_forwarding.cpp
 // Demonstrate logging locally and then rethrowing.
 
 #include <iostream>
 #include <stdexcept>
 
+/**
+ * @brief Simulates a failure, logs it, then rethrows it.
+ * @throws std::runtime_error always (rethrown after logging).
+ */
 void processData()
 {
     try
@@ -34,6 +42,10 @@ void processData()
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     try

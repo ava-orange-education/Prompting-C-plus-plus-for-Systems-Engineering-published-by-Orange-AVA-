@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_generic_data_processor.cpp
+ * @brief Template-based data processor with exception handling.
+ */
 // sample_program_generic_data_processor.cpp
 // Demonstrate a template-based data processor with exception handling.
 
@@ -23,6 +27,13 @@
 #include <stdexcept>
 #include <vector>
 
+/**
+ * @brief Applies @p operation to every element of @p data.
+ * @tparam T Element type.
+ * @param data Input elements; must not be empty.
+ * @param operation Callable invoked once per element; it may throw.
+ * @throws std::invalid_argument if @p data is empty.
+ */
 template <typename T> void processData(const std::vector<T> &data, std::function<void(const T &)> operation)
 {
     if (data.empty())
@@ -36,6 +47,10 @@ template <typename T> void processData(const std::vector<T> &data, std::function
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     try

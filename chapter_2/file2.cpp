@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file file2.cpp
+ * @brief Uses a variable and a function defined in file1.cpp through @c extern declarations.
+ * @see file1.cpp
+ */
 // file2.cpp
 #include <iostream>
 
@@ -23,6 +28,10 @@ extern int sharedCount;
 
 void showSharedCount(); // Declaration of function defined in file1.cpp
 
+/**
+ * @brief Program entry point. Reads ::sharedCount and calls showSharedCount() from file1.cpp.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Accessing sharedCount from file2.cpp: " << sharedCount << "\n";

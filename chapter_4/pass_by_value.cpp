@@ -15,17 +15,29 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file pass_by_value.cpp
+ * @brief Shows pass by value: the function changes only its own copy.
+ */
 
 // pass_by_value.cpp
 // This program demonstrates the concept of pass by value in C++.
 #include <iostream>
 
+/**
+ * @brief Increments and prints a local copy of the argument.
+ * @param x Copy of the caller's value.
+ */
 void increment(int x)
 {
     x++;
     std::cout << "Inside function (x): " << x << "\n"; // Shows modified copy
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int a = 5;

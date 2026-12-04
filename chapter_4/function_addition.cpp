@@ -15,17 +15,31 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file function_addition.cpp
+ * @brief Moves the addition into a reusable function.
+ */
 
 // function_addition.cpp
 // This program defines a function to add two integers and prints the result.
 #include <iostream>
 
 // This is a function that adds two integers and returns the result
+/**
+ * @brief Adds two integers.
+ * @param a First operand.
+ * @param b Second operand.
+ * @return @p a + @p b.
+ */
 int add(const int a, const int b)
 {
     return a + b;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     const int result = add(5, 3); // Function is invoked here

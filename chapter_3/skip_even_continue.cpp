@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file skip_even_continue.cpp
+ * @brief Uses @c continue to skip even numbers, printing the odd numbers from 1 to 10.
+ */
 
 // skip_even_continue.cpp
 // This program prints odd numbers between 1 and 10.
 #include <iostream>
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Odd numbers between 1 and 10:\n";

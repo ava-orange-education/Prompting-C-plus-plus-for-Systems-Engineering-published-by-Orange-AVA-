@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file unique_ptr_basic_ai.cpp
+ * @brief AI-generated example: create a @c std::unique_ptr<int> with @c std::make_unique.
+ */
 // unique_ptr_basic_ai.cpp
 // create a unique_ptr for an int and initialise it with 42
 #include <iostream>
 #include <memory>
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::unique_ptr<int> pInt = std::make_unique<int>(42);

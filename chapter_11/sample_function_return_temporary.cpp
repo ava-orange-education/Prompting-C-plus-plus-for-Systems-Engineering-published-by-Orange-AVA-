@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_function_return_temporary.cpp
+ * @brief Shows a temporary produced by returning an object by value.
+ */
 // sample_function_return_temporary.cpp
 // Function returning an object by value creating a temporary
 // This example shows how a temporary object can be used to initialize a variable.
@@ -22,11 +26,16 @@
 #include <iostream>
 #include <string>
 
+/** @brief Returns a greeting by value. @return A new @c std::string. */
 std::string makeGreeting()
 {
     return "Hello, World!"; // Temporary std::string constructed here
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::string message = makeGreeting(); // Temporary initializes 'message'

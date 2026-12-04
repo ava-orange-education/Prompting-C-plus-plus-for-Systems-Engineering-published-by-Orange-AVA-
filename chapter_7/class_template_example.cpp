@@ -15,28 +15,42 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file class_template_example.cpp
+ * @brief A simple class template instantiated with @c int and @c std::string.
+ */
 //  class_template_example.cpp
 //  Demonstrates class templates in C++
 //  This example shows how to create and use a simple class template
 #include <iostream>
 #include <string>
 
+/**
+ * @brief Holds a single value of any printable type.
+ * @tparam T Type of the stored value; it must support <tt>operator<<</tt>.
+ */
 template <typename T> class MyData
 {
   private:
     T m_value;
 
   public:
+    /** @brief Constructs the holder. @param value Value to store. */
     MyData(T value) : m_value(value)
     {
     }
 
+    /** @brief Prints the stored value. */
     void display() const
     {
         std::cout << "Value: " << m_value << '\n';
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     MyData<int> intData(42); // instantiate MyData with int

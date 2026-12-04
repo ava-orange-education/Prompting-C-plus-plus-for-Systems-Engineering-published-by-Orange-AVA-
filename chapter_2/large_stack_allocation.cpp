@@ -15,12 +15,24 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file large_stack_allocation.cpp
+ * @brief Shows how a very large local array can overflow the stack.
+ * @warning Running this program is likely to crash with a stack overflow.
+ */
 // large_stack_allocation.cpp
 #include <iostream>
+/**
+ * @brief Declares a huge local array that probably exceeds the stack size limit.
+ */
 void createLargeArray()
 {
     int data[1000000000]; // May exceed stack size
 }
+/**
+ * @brief Program entry point. Calls createLargeArray().
+ * @return 0 if the program survives the allocation.
+ */
 int main()
 {
     createLargeArray(); // May cause stack overflow

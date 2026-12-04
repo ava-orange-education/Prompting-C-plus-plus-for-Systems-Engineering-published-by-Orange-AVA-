@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_expression_temporary.cpp
+ * @brief Shows the temporaries created while a string concatenation expression is evaluated.
+ */
 // sample_expression_temporary.cpp
 // Demonstrates temporaries created during expression evaluation.
 // This example shows how temporary objects are created in expressions.
@@ -22,6 +26,10 @@
 #include <iostream>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::string fullName = std::string("John") + " " + "Doe";

@@ -15,20 +15,31 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file copy_assignment_operator.cpp
+ * @brief Shows a user-defined copy assignment operator with a self-assignment check.
+ */
 // copy_assignment_operator.cpp
 // This file demonstrates the use of copy assignment operator in C++.
 // It shows how objects can be assigned values from other objects using the copy assignment operator.
 #include <iostream>
 
+/** @brief Wraps an int and logs construction and copy assignment. */
 class MyClass
 {
   public:
+    /** @brief Constructs the object. @param v Initial value. */
     MyClass(int v) : value(v)
     {
         std::cout << "Constructor called, value = " << value << '\n';
     }
 
     // Copy assignment operator
+    /**
+     * @brief Copy assignment operator.
+     * @param other Object to copy from.
+     * @return Reference to @c *this.
+     */
     MyClass &operator=(const MyClass &other)
     {
         if (this != &other)
@@ -42,6 +53,10 @@ class MyClass
        int value;
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     MyClass obj1(10);

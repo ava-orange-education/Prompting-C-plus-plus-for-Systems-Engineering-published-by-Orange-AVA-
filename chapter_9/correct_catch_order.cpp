@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file correct_catch_order.cpp
+ * @brief Shows the correct order of catch blocks: specific exception types first, general ones last.
+ */
 // correct_catch_order.cpp
 // Purpose: Demonstrate correct ordering of catch blocks:
 //          specific exceptions first, then general ones.
@@ -22,6 +26,10 @@
 #include <iostream>
 #include <stdexcept>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     try

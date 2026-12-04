@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file number_guess_human.cpp
+ * @brief A hand-written number guessing game (1-100), for comparison with number_guess_ai.cpp.
+ */
 
 // number_guess_human.cpp
 // A simple number guessing game written step-by-step
@@ -22,6 +26,10 @@
 #include <ctime>   // for time()
 #include <iostream>
 
+/**
+ * @brief Program entry point. Loops until the user guesses the random number.
+ * @return 0 on success.
+ */
 int main()
 {
     std::srand(static_cast<unsigned>(std::time(0))); // Seed RNG

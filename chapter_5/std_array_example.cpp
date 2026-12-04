@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file std_array_example.cpp
+ * @brief Shows how to create and traverse a @c std::array.
+ */
 
 // std_array_example.cpp
 // This program demonstrates the use of std::array in C++.
@@ -22,6 +26,10 @@
 #include <array>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::array<int, 5> numbers = {10, 20, 30, 40, 50};

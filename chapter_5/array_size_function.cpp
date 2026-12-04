@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file array_size_function.cpp
+ * @brief Uses @c std::array::size() to get the element count.
+ */
 
 // array_size_function.cpp
 // This program demonstrates how to use std::array and its size() function
@@ -23,6 +27,10 @@
 #include <array>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::array<int, 5> numbers = {10, 20, 30, 40, 50};

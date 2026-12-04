@@ -15,8 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file type_conversions.cpp
+ * @brief Shows an implicit double-to-int conversion that drops the fractional part.
+ */
 // type_conversions.cpp
 #include <iostream>
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     double pi = 3.14159;

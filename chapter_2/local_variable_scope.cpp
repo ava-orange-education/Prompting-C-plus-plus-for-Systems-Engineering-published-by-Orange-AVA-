@@ -15,12 +15,23 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file local_variable_scope.cpp
+ * @brief Shows that a local variable exists only inside the function that declares it.
+ */
 // local_variable_scope.cpp
 #include <iostream>
+/**
+ * @brief Declares a local variable that is not visible outside this function.
+ */
 void showLocal()
 {
     int localVar = 42; // localVar is accessible only within this function
 }
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     showLocal(); // localVar not accessible here

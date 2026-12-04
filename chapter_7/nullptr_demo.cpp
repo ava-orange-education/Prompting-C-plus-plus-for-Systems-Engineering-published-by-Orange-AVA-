@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file nullptr_demo.cpp
+ * @brief Compares a pointer safely initialised to @c nullptr with an uninitialised pointer.
+ */
 // nullptr_demo.cpp
 // Demonstrates the use of nullptr in C++ for safe pointer initialization
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Safely initialised pointer: clearly indicates "no object"

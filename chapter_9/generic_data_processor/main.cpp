@@ -1,3 +1,7 @@
+/**
+ * @file main.cpp
+ * @brief Generic data processor (sub-project): a function template that applies an operation to every element, with exception handling.
+ */
 // Write a complete, fully compilable C++ program in a single file named sample_program_generic_data_processor.cpp.
 // The program should demonstrate generic data processing using templates and exception handling.
 // Requirements:
@@ -19,6 +23,13 @@
 #include <stdexcept>
 #include <vector>
 
+/**
+ * @brief Applies @p operation to every element of @p data.
+ * @tparam T Element type.
+ * @param data Input elements; must not be empty.
+ * @param operation Callable invoked once per element; it may throw.
+ * @throws std::invalid_argument if @p data is empty.
+ */
 template <typename T> void processData(const std::vector<T> &data, const std::function<void(const T &)> &operation)
 {
     if (data.empty())
@@ -31,6 +42,10 @@ template <typename T> void processData(const std::vector<T> &data, const std::fu
     }
 }
 
+/**
+ * @brief Program entry point. Shows a runtime_error thrown from the operation and an invalid_argument for an empty vector.
+ * @return 0 on success.
+ */
 int main()
 {
     // 1. Process a vector of integers

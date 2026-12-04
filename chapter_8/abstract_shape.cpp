@@ -15,20 +15,28 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file abstract_shape.cpp
+ * @brief Shows an abstract base class with a pure virtual function and two concrete implementations.
+ */
 // abstract_shape.cpp
 // Sample program demonstrating abstract classes and pure virtual functions
 #include <iostream>
 
+/** @brief Abstract interface for any shape that has an area. */
 class Shape
 {
   public:
+    /** @brief Returns the area of the shape. */
     virtual double area() const = 0; // Pure virtual function
     virtual ~Shape() = default;      // Virtual destructor
 };
 
+/** @brief A circle defined by its radius. */
 class Circle : public Shape
 {
   public:
+    /** @brief Constructs a circle. @param r Radius. */
     Circle(double r) : radius(r)
     {
     }
@@ -43,9 +51,11 @@ class Circle : public Shape
     double radius;
 };
 
+/** @brief A rectangle defined by its width and height. */
 class Rectangle : public Shape
 {
   public:
+    /** @brief Constructs a rectangle. @param w Width. @param h Height. */
     Rectangle(double w, double h) : width(w), height(h)
     {
     }
@@ -60,6 +70,10 @@ class Rectangle : public Shape
     double width, height;
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Shape s; // Error: cannot instantiate abstract class

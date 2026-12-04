@@ -15,17 +15,29 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file file_static_scope.cpp
+ * @brief Shows a file-scope @c static variable (internal linkage).
+ */
 // file_static_scope.cpp
 #include <iostream>
 
 // This variable is only visible within this file
+/// Variable with internal linkage: visible only inside this translation unit.
 static int internalVar = 10;
 
+/**
+ * @brief Prints the value of ::internalVar.
+ */
 void showInternal()
 {
     std::cout << "Internal variable value: " << internalVar << "\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     showInternal();

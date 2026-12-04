@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_set_userids.cpp
+ * @brief Manages unique, sorted user IDs with @c std::set: insert (rejecting duplicates), erase and find.
+ */
 // sample_set_userids.cpp
 #include <iostream>
 #include <set>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Initial user IDs added in random order

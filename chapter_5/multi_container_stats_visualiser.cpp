@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file multi_container_stats_visualiser.cpp
+ * @brief Prints size, min, max, sum, average and element addresses for a C array, a @c std::array and a @c std::vector.
+ */
 
 // Generate a C++ program that defines a C-style array, a std::array, and a std::vector,
 // and prints min, max, sum, average, size, and simulated memory addresses for each.
@@ -26,6 +30,12 @@
 #include <numeric>
 #include <vector>
 
+/**
+ * @brief Prints statistics and element addresses for a C-style array.
+ * @tparam T Element type.
+ * @tparam N Number of elements (deduced from the array reference).
+ * @param arr The array to inspect.
+ */
 template <typename T, std::size_t N> void printArrayInfo(const T (&arr)[N])
 {
     std::cout << "C-style array:\n";
@@ -40,6 +50,12 @@ template <typename T, std::size_t N> void printArrayInfo(const T (&arr)[N])
     }
 }
 
+/**
+ * @brief Prints statistics and element addresses for a @c std::array, using bounds-checked @c at().
+ * @tparam T Element type.
+ * @tparam N Number of elements.
+ * @param arr The array to inspect.
+ */
 template <typename T, std::size_t N> void printArrayInfo(const std::array<T, N> &arr)
 {
     std::cout << "std::array:\n";
@@ -54,6 +70,11 @@ template <typename T, std::size_t N> void printArrayInfo(const std::array<T, N> 
     }
 }
 
+/**
+ * @brief Prints statistics and element addresses for a @c std::vector. Handles an empty vector.
+ * @tparam T Element type.
+ * @param vec The vector to inspect.
+ */
 template <typename T> void printArrayInfo(const std::vector<T> &vec)
 {
     std::cout << "std::vector:\n";
@@ -76,6 +97,10 @@ template <typename T> void printArrayInfo(const std::vector<T> &vec)
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int cArray[] = {1, 2, 3, 4, 5};

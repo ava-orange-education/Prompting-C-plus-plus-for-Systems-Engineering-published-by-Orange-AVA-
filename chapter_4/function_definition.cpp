@@ -15,17 +15,31 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file function_definition.cpp
+ * @brief Shows the parts of a function definition, using a rectangle area calculation.
+ */
 
 // function_definition.cpp
 // This program defines a function to calculate the area of a rectangle and prints the result.
 #include <iostream>
 
 // Function definition
+/**
+ * @brief Calculates the area of a rectangle.
+ * @param length Rectangle length.
+ * @param width Rectangle width.
+ * @return @p length * @p width.
+ */
 double calculateArea(double length, double width)
 {
     return length * width;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     double l = 5.0;

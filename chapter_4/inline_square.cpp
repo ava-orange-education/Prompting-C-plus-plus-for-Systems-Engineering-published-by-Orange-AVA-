@@ -15,17 +15,30 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file inline_square.cpp
+ * @brief Shows an @c inline function.
+ */
 
 // inline_square.cpp
 // This program demonstrates an inline function in C++.
 
 #include <iostream>
 
+/**
+ * @brief Squares an integer.
+ * @param x Value to square.
+ * @return @p x * @p x.
+ */
 inline int square(int x)
 {
     return x * x;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Square of 4: " << square(4) << "\n";   // Output: 16

@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file thread_creation.cpp
+ * @brief Starts a @c std::thread that samples a sensor while the main thread keeps working.
+ */
 // thread_creation.cpp
 // This code demonstrates the creation and management of a thread in C++17.
 // A separate thread is spawned to simulate sampling data from a sensor
@@ -23,6 +27,7 @@
 #include <iostream>
 #include <thread>
 
+/** @brief Simulates five sensor samples, 800 ms apart. */
 void sample_sensor()
 {
     for (int i = 0; i < 5; ++i)
@@ -32,6 +37,10 @@ void sample_sensor()
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::thread sensor_thread(sample_sensor);

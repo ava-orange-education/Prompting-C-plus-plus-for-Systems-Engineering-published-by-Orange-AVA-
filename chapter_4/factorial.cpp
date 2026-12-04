@@ -15,12 +15,21 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file factorial.cpp
+ * @brief Computes a factorial recursively.
+ */
 
 // factorial.cpp
 // Demonstrates recursion in C++ to compute factorial.
 #include <iostream>
 
 // Function to calculate factorial recursively
+/**
+ * @brief Computes @p n! recursively.
+ * @param n Non-negative integer.
+ * @return @p n factorial; 1 when @p n <= 1. Overflows for @p n > 20.
+ */
 unsigned long long factorial(int n)
 {
     if (n <= 1)
@@ -28,6 +37,10 @@ unsigned long long factorial(int n)
     return n * factorial(n - 1); // Recursive case: n! = n * (n-1)!
 }
 
+/**
+ * @brief Program entry point. Reads an integer and prints its factorial.
+ * @return 0 on success, 1 if the input is negative.
+ */
 int main()
 {
     int n;

@@ -15,11 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file ObjectSlicingExample.cpp
+ * @brief Shows object slicing: passing a derived object by value keeps only its base part.
+ */
 // ObjectSlicingExample.cpp
 // Demonstrates how passing derived objects by value slices off their unique parts
 
 #include <iostream>
 
+/** @brief Polymorphic base class with a virtual @c draw(). */
 class Shape
 {
   public:
@@ -29,6 +34,7 @@ class Shape
     }
 };
 
+/** @brief Derived shape that overrides @c draw(). */
 class Circle : public Shape
 {
   public:
@@ -38,11 +44,19 @@ class Circle : public Shape
     }
 };
 
+/**
+ * @brief Draws a shape taken by value, which slices any derived object.
+ * @param s A Shape copy. Always calls Shape::draw().
+ */
 void render(Shape s)
 {
     s.draw(); // Sliced: only base part exists here
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     Circle c;

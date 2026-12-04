@@ -15,17 +15,26 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_sort_scores.cpp
+ * @brief Sorts scores in ascending order with @c std::sort, then in descending order with a custom comparator.
+ */
 // sample_sort_scores.cpp
 // Demonstrates sorting a vector of scores in ascending and descending order
 #include <algorithm>
 #include <iostream>
 #include <vector>
 
+/** @brief Comparator for descending order. @param a Left value. @param b Right value. @return @c true if @p a > @p b. */
 bool descending(int a, int b)
 {
     return a > b;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     std::vector<int> scores{ 78, 92, 67, 84, 90 };

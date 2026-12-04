@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file vector_size_vs_capacity.cpp
+ * @brief Watches a vector's size and capacity grow with each @c push_back() and after @c reserve().
+ */
 
 // vector_size_vs_capacity.cpp
 // This program demonstrates the difference between size and capacity of a vector
@@ -22,6 +26,10 @@
 #include <iostream>
 #include <vector>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<int> numbers;

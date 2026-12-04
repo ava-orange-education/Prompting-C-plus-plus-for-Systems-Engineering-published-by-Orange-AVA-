@@ -15,12 +15,21 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file buggy_factorial.cpp
+ * @brief An off-by-one bug in an iterative factorial, used for debugging exercises.
+ */
 // buggy_factorial.cpp
 // Bug: off-by-one error in factorial loop
 // This code is intended to be used for testing static analysis tools.
 
 #include <iostream>
 
+/**
+ * @brief Intended to compute @p n! iteratively.
+ * @param n Non-negative integer.
+ * @return (@p n - 1)! because of the deliberate off-by-one bug (the loop should use <tt>i <= n</tt>).
+ */
 unsigned long factorial(int n)
 {
     unsigned long result = 1;
@@ -31,6 +40,10 @@ unsigned long factorial(int n)
     return result;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int num = 5;

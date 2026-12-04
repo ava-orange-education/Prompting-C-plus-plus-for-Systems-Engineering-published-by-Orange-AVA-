@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file pass_by_reference.cpp
+ * @brief Shows pass by reference.
+ */
 // pass_by_reference.cpp
 // This program demonstrates the concept of pass by reference in C++.
 #include <iostream>
 
+/**
+ * @brief Increments the caller's variable and prints it before and after.
+ * @param[in,out] x Variable to increment.
+ */
 void increment(int &x)
 {
     std::cout << "Before increment (x): " << x << "\n";
@@ -26,6 +34,10 @@ void increment(int &x)
     std::cout << "After increment (x): " << x << "\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int b = 5;

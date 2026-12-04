@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file customer_app.cpp
+ * @brief Entry point of customer_app. Uses the Rectangle class from a static library.
+ */
 // customer_app/customer_app.cpp
 // This file is the main entry point for the customer application.
 // It includes the Rectangle class and demonstrates its usage.
 #include "rectangle.h"
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     Rectangle r(5.0, 3.0);

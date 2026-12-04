@@ -15,13 +15,27 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file stack_frame_visual.cpp
+ * @brief A simple function call used to explain how stack frames are created and removed.
+ */
 // stack_frame_visual.cpp
 #include <iostream>
+/**
+ * @brief Adds two integers.
+ * @param x First operand.
+ * @param y Second operand.
+ * @return The sum @p x + @p y.
+ */
 int foo(int x, int y)
 {
     int z = x + y;
     return z;
 }
+/**
+ * @brief Program entry point. Calls foo() and prints the result.
+ * @return 0 on success.
+ */
 int main()
 {
     int m = 5;

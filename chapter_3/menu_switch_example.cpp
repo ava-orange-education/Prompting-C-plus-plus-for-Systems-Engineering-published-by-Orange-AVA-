@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file menu_switch_example.cpp
+ * @brief A @c switch on a character, with stacked case labels for 'Y' and 'y'.
+ */
 
 // menu_switch_example.cpp
 // This program demonstrates the use of a switch statement to handle menu options.
-#include <iostream>
+#include <iostream> 
 
-int main()
+/**
+ * @brief Program entry point. Starts the game when the user enters 'y' or 'Y'.
+ * @return 0 on success.
+ */
+int main() 
 {
     char choice;
     std::cout << "Do you want to start the game? (y/n)";

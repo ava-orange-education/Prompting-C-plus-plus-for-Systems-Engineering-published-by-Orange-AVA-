@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file out_of_bounds_demo.cpp
+ * @brief Compares unchecked @c operator[] with bounds-checked @c at(), which throws @c std::out_of_range.
+ */
 
 // out_of_bounds_demo.cpp
 // Demonstrates unsafe and safe element access in arrays
 #include <array>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::array<int, 3> data = {100, 200, 300};

@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file dynamic_memory_demo.cpp
+ * @brief Allocates a single @c int on the heap, then deletes it and resets the pointer to @c nullptr.
+ */
 // dynamic_memory_demo.cpp
 // Demonstrates dynamic memory allocation in C++
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Allocate a single int on the heap, initialised to 42

@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file pointer_arithmetic.cpp
+ * @brief Accesses array elements through pointer offsets.
+ */
 // pointer_arithmetic.cpp
 // Demonstrates pointer arithmetic in C++
 
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int arr[3] = {10, 20, 30};

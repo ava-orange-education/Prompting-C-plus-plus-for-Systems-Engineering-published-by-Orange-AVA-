@@ -15,11 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file string_literal_storage.cpp
+ * @brief Shows that identical string literals may share one address in read-only storage.
+ */
 
 // string_literal_storage.cpp
 // Demonstrates that identical string literals may share the same memory address.
 #include <iostream>
 
+/** @brief Prints the same string literal as @c main, along with its address. */
 void printGreeting()
 {
     const char* msg = "Hello, learner!";
@@ -27,6 +32,10 @@ void printGreeting()
               << " | address: " << static_cast<const void*>(msg) << '\n';
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     const char* msg = "Hello, learner!";

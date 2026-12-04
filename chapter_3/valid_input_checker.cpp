@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file valid_input_checker.cpp
+ * @brief Keeps prompting until a positive number is entered, and stops on non-numeric input.
+ */
 // valid_input_checker.cpp
 // This program checks if the user input is a positive number
 // If the input is invalid, it prompts the user to enter a valid number
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success, 1 if the input is not a number.
+ */
 int main()
 {
     int number;

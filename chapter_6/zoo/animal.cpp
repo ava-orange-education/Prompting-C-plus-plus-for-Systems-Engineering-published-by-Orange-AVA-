@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file animal.cpp
+ * @brief Implementation of Animal and its derived classes for the zoo project.
+ * @see animal.h
+ */
 // animal.cpp
 // This file implements the Animal class and its derived classes.
 // It includes member functions to display information about different animals.

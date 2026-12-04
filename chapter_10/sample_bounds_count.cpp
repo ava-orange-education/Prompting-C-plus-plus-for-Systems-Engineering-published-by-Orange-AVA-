@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_bounds_count.cpp
+ * @brief Counts the occurrences of a key in a sorted vector with @c std::lower_bound and @c std::upper_bound.
+ */
 // sample_bounds_count.cpp
 // Demonstrates using std::lower_bound and std::upper_bound to count occurrences of
 // a key in a sorted vector
@@ -22,6 +26,10 @@
 #include <iostream>
 #include <vector>
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     std::vector<int> v{ 10, 20, 20, 20, 30, 40 }; // sorted vector

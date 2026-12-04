@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file polymorphism_demo.cpp
+ * @brief Runtime polymorphism over a vector of @c unique_ptr<Shape>.
+ */
 // polymorphism_demo.cpp
 // Sample program demonstrating runtime polymorphism using base class pointers
 #include "shape.h"
@@ -23,6 +27,10 @@
 #include <vector>
 
 // Function that works with a collection of Shape objects
+/**
+ * @brief Prints the area of every shape through the Shape interface.
+ * @param shapes Collection of owned shapes.
+ */
 void my_shape(const std::vector<std::unique_ptr<Shape>> &shapes)
 {
     for (const auto &s : shapes)
@@ -31,6 +39,10 @@ void my_shape(const std::vector<std::unique_ptr<Shape>> &shapes)
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Collection of base class pointers

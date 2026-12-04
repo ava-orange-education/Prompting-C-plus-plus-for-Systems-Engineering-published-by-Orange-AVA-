@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_reallife_crash.cpp
+ * @brief A typical real-world crash: an unchecked out-of-bounds write while parsing tokens, used for core dump analysis.
+ * @warning Deliberately overflows Packet::tokens when there are more than ::MAX_TOKENS tokens.
+ */
 // sample_reallife_crash.cpp
 // Typical real-world crash: out-of-bounds write in a parsing routine
 // This code is intended to be used for testing static analysis tools.
@@ -22,14 +27,25 @@
 #include <cstdio>
 #include <cstring>
 
+/// Capacity of Packet::tokens.
 const int MAX_TOKENS = 8;
 
+/** @brief Parsed packet: up to ::MAX_TOKENS whitespace-separated tokens of up to 31 characters each. */
 struct Packet
 {
+    /// Token storage.
     char tokens[MAX_TOKENS][32];
+    /// Number of tokens parsed.
     int count;
 };
 
+/**
+ * @brief Splits @p line into tokens.
+ * @param line Null-terminated input text.
+ * @param[out] out Packet that receives the tokens.
+ * @return Always @c true.
+ * @bug No bounds check against ::MAX_TOKENS (intentional, for the debugging exercise).
+ */
 bool parse_line(const char *line, Packet &out)
 {
     out.count = 0;
@@ -51,6 +67,7 @@ bool parse_line(const char *line, Packet &out)
     return true;
 }
 
+/** @brief Prints every parsed token. @param p Packet to print. */
 void process_packet(const Packet &p)
 {
     printf("Received %d fields\n", p.count);
@@ -58,6 +75,7 @@ void process_packet(const Packet &p)
         printf("  [%d] %s\n", i, p.tokens[i]);
 }
 
+/** @brief Parses one input line and processes the result. @param input Null-terminated input line. */
 void handle_input(const char *input)
 {
     Packet pkt{};
@@ -65,6 +83,10 @@ void handle_input(const char *input)
         process_packet(pkt);
 }
 
+/**
+ * @brief Program entry point. Feeds a line with too many tokens into the parser.
+ * @return 0 if the program survives the overflow.
+ */
 int main()
 {
     printf("Starting data processor...\n");

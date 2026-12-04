@@ -15,9 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file linking_error_demo.cpp
+ * @brief Shows a linker error: a function is declared but never defined.
+ * @note Compiles, but intentionally fails to link.
+ */
 // linking_error_demo.cpp
 #include <iostream>
+/// Declared but never defined, so the linker reports "undefined reference".
 extern void undefined_function(); // Declared, not defined
+/**
+ * @brief Program entry point. Calls the undefined function.
+ * @return 0 on success (never reached because linking fails).
+ */
 int main()
 {
     undefined_function();

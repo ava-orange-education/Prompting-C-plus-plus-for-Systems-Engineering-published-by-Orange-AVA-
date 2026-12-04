@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_unordered_map_dns.cpp
+ * @brief Models a DNS lookup table with @c std::unordered_map.
+ */
 // sample_unordered_map_dns.cpp
 #include <iostream>
 #include <string>
 #include <unordered_map>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::unordered_map<std::string, std::string> dnsTable{ { "example.com", "93.184.216.34" },

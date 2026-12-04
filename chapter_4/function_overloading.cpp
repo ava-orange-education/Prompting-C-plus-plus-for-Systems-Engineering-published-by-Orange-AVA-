@@ -15,21 +15,41 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file function_overloading.cpp
+ * @brief Overloads @c add for @c int and @c double.
+ */
 
 // function_overloading.cpp
 // This program demonstrates function overloading in C++.
 #include <iostream>
 
+/**
+ * @brief Adds two integers.
+ * @param a First operand.
+ * @param b Second operand.
+ * @return @p a + @p b.
+ */
 int add(int a, int b)
 {
     return a + b;
 }
 
+/**
+ * @brief Adds two doubles.
+ * @param a First operand.
+ * @param b Second operand.
+ * @return @p a + @p b.
+ */
 double add(double a, double b)
 {
     return a + b;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << add(3, 4) << '\n';     // Calls int version: outputs 7

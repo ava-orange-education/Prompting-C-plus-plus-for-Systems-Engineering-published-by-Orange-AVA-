@@ -15,12 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file rectangle_member_functions.cpp
+ * @brief Defines member functions outside the class with the scope resolution operator.
+ */
 // rectangle_member_functions.cpp
 // This file demonstrates the use of member functions in a class.
 // It shows how to define member functions outside the class definition.
 
 #include <iostream>
 
+/** @brief A rectangle defined by its width and height. */
 class Rectangle
 {
   private:
@@ -28,7 +33,9 @@ class Rectangle
     double height;
 
   public:
+    /** @brief Constructs a rectangle. @param w Width. @param h Height. */
     Rectangle(double w, double h); // Declaration only
+    /** @brief Returns the area (width * height). */
     double area() const;           // Declaration only
 };
 
@@ -43,6 +50,10 @@ double Rectangle::area() const
     return width * height;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     Rectangle rect(3.5, 2.0);

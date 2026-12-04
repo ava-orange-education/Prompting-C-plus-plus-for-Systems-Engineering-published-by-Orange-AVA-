@@ -15,12 +15,21 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file use_return_value.cpp
+ * @brief Shows how to check a function's return value for an error code.
+ */
 
 // use_return_value.cpp
 #include <iostream>
 
 // Computes the square of a number if the input is non-negative.
 // Returns -1 to indicate failure for invalid (negative) input.
+/**
+ * @brief Squares a non-negative integer.
+ * @param x Value to square.
+ * @return @p x * @p x, or -1 if @p x is negative.
+ */
 int safeSquare(int x)
 {
     if (x < 0)
@@ -30,6 +39,10 @@ int safeSquare(int x)
     return x * x;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success, 1 if the input is negative.
+ */
 int main()
 {
     int number;

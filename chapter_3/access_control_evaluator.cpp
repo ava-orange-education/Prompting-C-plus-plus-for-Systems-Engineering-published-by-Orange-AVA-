@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file access_control_evaluator.cpp
+ * @brief Decides access from age and ID status by combining logical operators.
+ */
 // access_control_evaluator.cpp
 // This program checks whether a user is allowed access based on age and ID status.
 
 #include <iostream>
 
+/**
+ * @brief Program entry point. Grants access to adults (18+) with ID, or to anyone aged 60+.
+ * @return 0 on success, 1 on invalid input.
+ */
 int main()
 {
     int age;

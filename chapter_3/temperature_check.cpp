@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file temperature_check.cpp
+ * @brief A single @c if that reports a hot day (above 30 °C), with input validation.
+ */
 
 // temperature_check.cpp
 // This program checks if the entered temperature is above 30 degrees Celsius.
 #include <iostream>
+/**
+ * @brief Program entry point.
+ * @return 0 on success, 1 on invalid input.
+ */
 int main()
 {
     int temperature;

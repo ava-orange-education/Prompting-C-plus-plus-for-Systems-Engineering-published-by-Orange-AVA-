@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file event_access_validator.cpp
+ * @brief An AI-generated event access check with input validation.
+ */
 
 // event_access_validator.cpp
 // Generate a C++ program named 'Event Access Validator'
@@ -22,6 +26,10 @@
 // Add simple input checking and comments
 #include <iostream>
 #include <limits>
+/**
+ * @brief Program entry point. Grants access to users aged 21+ with a ticket, or to VIPs.
+ * @return 0 on success.
+ */
 int main()
 {
     int age;

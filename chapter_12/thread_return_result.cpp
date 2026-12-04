@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file thread_return_result.cpp
+ * @brief Passes data to a worker and gets a result back using @c std::promise / @c std::future pairs.
+ */
 // thread_return_result.cpp
 // This code demonstrates returning results from a thread in C++17.
 // A worker thread processes sensor data and returns the computed
@@ -28,6 +32,11 @@
 
 // Function to compute moving average from sensor data
 // Simulates some processing delay
+/**
+ * @brief Computes the mean of the samples, after a simulated processing delay.
+ * @param samples Sensor samples.
+ * @return Arithmetic mean, or 0.0 if @p samples is empty.
+ */
 double compute_moving_average(const std::vector<int> &samples)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Simulate processing
@@ -42,6 +51,10 @@ double compute_moving_average(const std::vector<int> &samples)
     return static_cast<double>(std::accumulate(samples.begin(), samples.end(), 0LL)) / samples.size();
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::promise<std::vector<int>> data_promise;                           // Promise to send data to worker thread

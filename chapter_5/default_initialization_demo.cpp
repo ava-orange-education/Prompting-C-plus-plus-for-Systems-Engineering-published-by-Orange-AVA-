@@ -15,14 +15,24 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file default_initialization_demo.cpp
+ * @brief Compares a zero-initialised global array with an uninitialised local array.
+ * @warning Reading the local array is undefined behaviour; it is done here to show garbage values.
+ */
 
 // default_initialisation_demo.cpp
 // Demonstrates default initialisation of global vs local arrays
 
 #include <iostream>
 
+/// Array with static storage duration, so it is zero-initialised.
 int globalArray[3]; // Default-initialised to zero (static storage)
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int localArray[3]; // Not initialised (automatic storage)

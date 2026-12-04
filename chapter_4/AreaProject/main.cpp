@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file main.cpp
+ * @brief Entry point of AreaProject. Calls calculateArea() from a separate translation unit.
+ */
 // main.cpp
 #include "area.h"
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     double area = calculateArea(5.0, 3.0);

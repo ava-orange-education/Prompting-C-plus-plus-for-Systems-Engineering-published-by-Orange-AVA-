@@ -15,10 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file passing_array.cpp
+ * @brief Shows that an array passed to a function decays to a pointer, so its size must be passed separately.
+ */
 // passing_array.cpp
 // Demonstrates passing an array to a function in C++
 #include <iostream>
 
+/**
+ * @brief Prints the first @p size elements of an array.
+ * @param arr Pointer to the first element (the array decays to a pointer).
+ * @param size Number of elements to print.
+ */
 void print_array(int arr[], int size)
 {
     for (int i = 0; i < size; ++i)
@@ -26,6 +35,10 @@ void print_array(int arr[], int size)
     std::cout << '\n';
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int data[4] = {1, 2, 3, 4};

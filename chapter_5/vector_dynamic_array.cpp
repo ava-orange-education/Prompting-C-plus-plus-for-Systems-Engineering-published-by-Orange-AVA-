@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file vector_dynamic_array.cpp
+ * @brief Uses @c std::vector as a dynamic array: push_back, indexing and @c at().
+ */
 
 // vector_dynamic_array.cpp
 // Demonstrates how std::vector can be used as a dynamic array in C++
 #include <iostream>
 #include <vector>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<int> scores; // Empty vector

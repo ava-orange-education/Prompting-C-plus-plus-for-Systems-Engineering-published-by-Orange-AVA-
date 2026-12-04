@@ -15,12 +15,24 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file stack_overflow_example.cpp
+ * @brief Shows how unbounded recursion overflows the call stack.
+ * @warning Running this program crashes with a stack overflow.
+ */
 // stack_overflow_example.cpp
 #include <iostream>
+/**
+ * @brief Calls itself with no base case, so it recurses forever.
+ */
 void recursiveFunction()
 {
     recursiveFunction();
 }
+/**
+ * @brief Program entry point. Starts the infinite recursion.
+ * @return Never returns normally.
+ */
 int main()
 {
     recursiveFunction(); // Causes stack overflow

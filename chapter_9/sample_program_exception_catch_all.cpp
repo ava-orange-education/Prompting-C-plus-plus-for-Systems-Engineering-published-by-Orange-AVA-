@@ -15,12 +15,23 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_exception_catch_all.cpp
+ * @brief Uses typed catch blocks plus a catch-all (<tt>catch (...)</tt>) for a thrown string literal.
+ */
 // sample_program_exception_catch_all.cpp
 // A simple C++ program demonstrating exception handling with multiple
 // catch blocks including a catch-all.
 #include <iostream>
 #include <stdexcept>
 
+/**
+ * @brief Checks @p value and throws a different exception type for each error case.
+ * @param value Value to process.
+ * @throws std::invalid_argument if @p value < 0.
+ * @throws std::runtime_error if @p value == 0.
+ * @throws const char* if @p value > 100.
+ */
 void performOperation(int value)
 {
     if (value < 0)
@@ -39,6 +50,10 @@ void performOperation(int value)
     std::cout << "Operation completed on value: " << value << "\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     try

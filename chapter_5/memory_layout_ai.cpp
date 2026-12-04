@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file memory_layout_ai.cpp
+ * @brief AI-generated table showing how a five-element @c int array is laid out contiguously, using hypothetical addresses.
+ */
 
 // Generate a C++ program that explains how a C++ array of 5 integers is stored in memory with hypothetical addresses
 // memory_layout_ai.cpp
 #include <iomanip>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Hypothetical memory addresses for the array elements

@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sensor_lambda_stl.cpp
+ * @brief Uses lambdas with STL algorithms (sort, copy_if, for_each, accumulate) to process sensor readings.
+ */
 // sensor_lambda_stl.cpp
 // Demonstrates the use of lambdas with STL algorithms to process sensor readings.
 // This example includes sorting, filtering, counting, and averaging sensor data.
@@ -23,6 +27,11 @@
 #include <iostream>
 #include <vector>
 
+/**
+ * @brief Prints a labelled, space-separated list of readings.
+ * @param readings Values to print.
+ * @param label Text printed before the values.
+ */
 void printReadings(const std::vector<double> &readings, const std::string &label)
 {
     std::cout << label << ": ";
@@ -33,6 +42,10 @@ void printReadings(const std::vector<double> &readings, const std::string &label
     std::cout << '\n';
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<double> readings = { 23.5, 26.2, 24.8, 27.1, 22.9 };

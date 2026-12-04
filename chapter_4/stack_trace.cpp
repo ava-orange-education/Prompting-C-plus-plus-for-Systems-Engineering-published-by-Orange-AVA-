@@ -15,21 +15,37 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file stack_trace.cpp
+ * @brief A nested function call, used to inspect the call stack in a debugger.
+ */
 
 // stack_trace.cpp
 // Demonstrates function call stack behavior in C++.
 #include <iostream>
 
+/**
+ * @brief Innermost frame. Prints its argument.
+ * @param x Value to print.
+ */
 void inner(int x)
 {
     std::cout << "Inner: x = " << x << "\n";
 }
 
+/**
+ * @brief Calls inner() with @p y + 1.
+ * @param y Input value.
+ */
 void outer(int y)
 {
     inner(y + 1);
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     outer(5);

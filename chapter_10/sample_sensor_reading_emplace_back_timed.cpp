@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_sensor_reading_emplace_back_timed.cpp
+ * @brief Times one million @c push_back calls against one million @c emplace_back calls.
+ */
 // sample_sensor_reading_emplace_back_timed.cpp
 // Demonstrates timing and percentage difference between push_back and emplace_back
 
@@ -23,9 +27,11 @@
 #include <string>
 #include <vector>
 
+/** @brief A sensor value with a unit. */
 class SensorReading
 {
   public:
+    /** @brief Constructs a reading. @param value Measured value. @param unit Unit of measurement. */
     SensorReading(double value, const std::string &unit) : m_value(value), m_unit(unit)
     {
     }
@@ -37,6 +43,10 @@ class SensorReading
     std::string m_unit;
 };
 
+/**
+ * @brief Program entry point. Prints both timings and the percentage difference.
+ * @return 0 on success.
+ */
 int main()
 {
     constexpr size_t N = 1'000'000; // Number of insertions

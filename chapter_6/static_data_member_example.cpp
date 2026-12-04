@@ -15,20 +15,30 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file static_data_member_example.cpp
+ * @brief Accesses a @c static data member through the class name, without creating an object.
+ */
 // static_data_member_example.cpp
 // Demonstrates access to a static data member without creating an object.
 
 #include <iostream>
 
+/** @brief A class with a single static data member. */
 class MyClass
 {
   public:
+    /// Shared by the whole class; defined once outside the class.
     static int value;
 };
 
 // Definition of the static data member
 int MyClass::value = 100;
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "The static member value = " << MyClass::value << "\n";

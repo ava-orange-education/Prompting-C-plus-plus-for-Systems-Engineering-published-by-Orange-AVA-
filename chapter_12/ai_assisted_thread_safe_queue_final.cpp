@@ -1,3 +1,7 @@
+/**
+ * @file ai_assisted_thread_safe_queue_final.cpp
+ * @brief Final version of the AI-assisted thread-safe queue with close-based shutdown.
+ */
 // /home/vbhadra/OrangeAVA/projects/chapter_12/ai_assisted_thread_safe_queue.cpp
 #include <chrono>
 #include <condition_variable>
@@ -7,6 +11,10 @@
 #include <queue>
 #include <thread>
 
+/**
+ * @brief An unbounded, mutex-protected FIFO queue with blocking pop and clean shutdown through close().
+ * @tparam T Element type; it must be movable.
+ */
 template <typename T> class ThreadSafeQueue
 {
   public:
@@ -15,6 +23,7 @@ template <typename T> class ThreadSafeQueue
     ThreadSafeQueue &operator=(const ThreadSafeQueue &) = delete;
 
     // Signal that no more items will be pushed. Wake any waiting threads.
+    /** @brief Marks the queue as closed and wakes every waiter. Items already queued can still be popped. */
     void close()
     {
         {
@@ -25,6 +34,7 @@ template <typename T> class ThreadSafeQueue
     }
 
     // Push a value into the queue (copy)
+    /** @brief Copies @p value into the queue and wakes one waiter. @param value Item to enqueue. */
     void push(const T &value)
     {
         {
@@ -35,6 +45,7 @@ template <typename T> class ThreadSafeQueue
     }
 
     // Push a value into the queue (move)
+    /** @brief Moves @p value into the queue and wakes one waiter. @param value Item to enqueue. */
     void push(T &&value)
     {
         {
@@ -45,6 +56,7 @@ template <typename T> class ThreadSafeQueue
     }
 
     // Try to pop. Returns std::optional<T> (empty if queue was empty)
+    /** @brief Non-blocking pop. @return The front item, or @c std::nullopt if the queue is empty. */
     std::optional<T> try_pop()
     {
         std::lock_guard<std::mutex> lock(m_mutex);
@@ -57,6 +69,10 @@ template <typename T> class ThreadSafeQueue
 
     // Blocking pop with clean shutdown.
     // Waits until an item is available or the queue is closed.
+    /**
+     * @brief Blocking pop that waits until an item is available or the queue is closed.
+     * @return The front item, or @c std::nullopt once the queue is closed and empty.
+     */
     std::optional<T> wait_and_pop()
     {
         std::unique_lock<std::mutex> lock(m_mutex);
@@ -73,18 +89,21 @@ template <typename T> class ThreadSafeQueue
         return value;
     }
 
+    /** @brief Returns whether the queue is currently empty (only a snapshot under concurrency). */
     bool empty() const noexcept
     {
         std::lock_guard<std::mutex> lock(m_mutex);
         return m_queue.empty();
     }
 
+    /** @brief Returns the current number of items (only a snapshot under concurrency). */
     size_t size() const noexcept
     {
         std::lock_guard<std::mutex> lock(m_mutex);
         return m_queue.size();
     }
 
+    /** @brief Returns whether close() has been called. */
     bool is_closed() const noexcept
     {
         std::lock_guard<std::mutex> lock(m_mutex);
@@ -99,6 +118,10 @@ template <typename T> class ThreadSafeQueue
 };
 
 // Small demonstration: producer-consumer
+/**
+ * @brief Program entry point. Runs one producer and one consumer until the queue is closed and drained.
+ * @return 0 on success.
+ */
 int main()
 {
     ThreadSafeQueue<int> q;

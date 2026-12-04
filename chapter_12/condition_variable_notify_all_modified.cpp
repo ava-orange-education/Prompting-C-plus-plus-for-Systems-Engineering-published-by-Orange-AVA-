@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file condition_variable_notify_all_modified.cpp
+ * @brief The same notify_all example with tidied comments.
+ */
 // condition_variable_notify_all.cpp
 // This code demonstrates the use of std::condition_variable with notify_all in C++17.
 // A producer thread generates data for multiple consumers and notifies all of them.
@@ -27,11 +31,15 @@
 #include <thread>
 #include <vector>
 
+/// Mutex that guards ::ready and ::shared_data.
 std::mutex mtx;
+/// Signalled by the producer once data is ready.
 std::condition_variable cv;
+/// Becomes @c true when the producer has filled ::shared_data.
 bool ready = false;
 std::vector<int> shared_data;   // Shared data container
 
+/** @brief Waits until data is ready, then consumes one item. @param id Consumer index used in output. */
 void consumer(int id)
 {
     std::unique_lock<std::mutex> lock(mtx);
@@ -47,6 +55,7 @@ void consumer(int id)
     std::cout << "Consumer " << id << ": consumed value " << value << '\n';
 }
 
+/** @brief Produces one item per consumer, sets the ready flag and wakes every waiting consumer. @param consumer_count Number of items to produce. */
 void producer(std::size_t consumer_count)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(500)); // Simulate preparation
@@ -68,6 +77,10 @@ void producer(std::size_t consumer_count)
     cv.notify_all();
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Main: Starting producer and multiple consumers.\n";

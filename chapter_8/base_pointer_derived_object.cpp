@@ -15,16 +15,22 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file base_pointer_derived_object.cpp
+ * @brief Calls a virtual function through a base-class pointer to a derived object.
+ */
 // base_pointer_derived_object.cpp
 // Demonstrates using a base class pointer to a derived class object
 #include <iostream>
 #include <memory>
 
+/** @brief Polymorphic base class. */
 class Account // Base class
 {
   public:
     Account() = default;
 
+    /** @brief Prints a welcome message; derived classes may override it. */
     virtual void welcomeMessage() const
     {
         std::cout << "Welcome to Account!\n";
@@ -33,6 +39,7 @@ class Account // Base class
     virtual ~Account() = default;
 };
 
+/** @brief Derived class that overrides the welcome message. */
 class SavingsAccount : public Account // Derived class
 {
   public:
@@ -46,6 +53,10 @@ class SavingsAccount : public Account // Derived class
     ~SavingsAccount() override = default;
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::unique_ptr<Account> pAccount = std::make_unique<SavingsAccount>();

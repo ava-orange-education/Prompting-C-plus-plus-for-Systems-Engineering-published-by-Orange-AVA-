@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file temperature_range_classifier.cpp
+ * @brief An @c else-if chain that classifies a temperature into five ranges.
+ */
 
 // temperature_range_classifier.cpp
 // This program classifies the temperature into different ranges.
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int temperature;

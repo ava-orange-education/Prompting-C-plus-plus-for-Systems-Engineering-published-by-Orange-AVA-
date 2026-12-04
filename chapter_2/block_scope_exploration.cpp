@@ -15,9 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file block_scope_exploration.cpp
+ * @brief Shows that a variable declared inside a block is visible only within that block.
+ */
 
 // block_scope_exploration.cpp
 #include <iostream>
+/**
+ * @brief Declares two independent variables named @c x in separate blocks and prints each.
+ */
 void showBlockScope()
 {
     if (true)
@@ -31,6 +38,10 @@ void showBlockScope()
         std::cout << x << "\n";
     }
 }
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     showBlockScope();

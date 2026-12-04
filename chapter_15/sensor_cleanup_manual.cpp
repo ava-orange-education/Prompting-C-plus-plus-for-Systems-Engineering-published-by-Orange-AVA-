@@ -15,11 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sensor_cleanup_manual.cpp
+ * @brief Removes invalid sensor readings with a hand-written erase loop.
+ * @see sensor_cleanup_modern.cpp
+ */
 // sensor_cleanup_manual.cpp
 // Demonstrates cleaning up invalid sensor readings using manual iteration
 #include <iostream>
 #include <vector>
 
+/** @brief One sensor sample with an ID, a value and a validity flag. */
 struct SensorRead
 {
     int id;
@@ -27,6 +33,10 @@ struct SensorRead
     bool is_valid;
 };
 
+/**
+ * @brief Erases readings that are flagged invalid or outside [0, 500], using an explicit iterator loop.
+ * @param[in,out] readings Readings to filter in place.
+ */
 void cleanup_sensors(std::vector<SensorRead> &readings)
 {
     for (auto it = readings.begin(); it != readings.end(); )
@@ -42,6 +52,10 @@ void cleanup_sensors(std::vector<SensorRead> &readings)
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<SensorRead> readings{

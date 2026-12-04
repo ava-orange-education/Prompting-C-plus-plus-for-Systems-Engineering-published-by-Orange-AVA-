@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file vector_capacity_methods_demo.cpp
+ * @brief Shows how @c reserve() and @c resize() affect a vector's size and capacity.
+ */
 
 // vector_capacity_methods_demo.cpp
 // This program demonstrates the use of vector capacity methods in C++.
@@ -23,6 +27,10 @@
 #include <iostream>
 #include <vector>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<int> numbers;

@@ -15,9 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file area.cpp
+ * @brief Implementation of the rectangle area function declared in area.h.
+ */
 // area.cpp
 #include "area.h"
 
+/**
+ * @brief Calculates the area of a rectangle.
+ * @param length Rectangle length.
+ * @param width Rectangle width.
+ * @return @p length * @p width.
+ */
 double calculateArea(double length, double width)
 {
     return length * width;

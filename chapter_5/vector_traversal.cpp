@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file vector_traversal.cpp
+ * @brief Compares range-for loops by value, by reference and by const reference.
+ */
 // vector_traversal.cpp
 // Demonstrates different methods of traversing and modifying a vector in C++.
 #include <iostream>
 #include <vector>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<int> values = {1, 2, 3, 4, 5, 6};

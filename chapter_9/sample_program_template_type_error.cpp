@@ -15,16 +15,32 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_template_type_error.cpp
+ * @brief Shows a template instantiation error: @c operator+ is not defined for two @c const @c char* operands.
+ * @note The @c add<const char*> call is a deliberate compile error.
+ */
 // sample_program_template_type_error.cpp
 // A simple C++ program that demonstrates a template type error when using unsupported types.
 #include <iostream>
 #include <string>
 
+/**
+ * @brief Adds two values of the same type.
+ * @tparam T Operand type; it must support @c operator+.
+ * @param a First operand.
+ * @param b Second operand.
+ * @return @p a + @p b.
+ */
 template <typename T> T add(T a, T b)
 {
     return a + b; // '+' must be valid for T
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::string s1 = "Hello, ";

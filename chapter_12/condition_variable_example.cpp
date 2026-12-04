@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file condition_variable_example.cpp
+ * @brief Producer/consumer hand-off using @c std::condition_variable and @c notify_one.
+ */
 // condition_variable_example.cpp
 // This code demonstrates the use of std::condition_variable in C++17.
 // A producer thread generates data and notifies a consumer thread,
@@ -31,6 +35,7 @@ std::condition_variable cv; 	// Condition variable for notification
 bool ready = false;         	// data availability flag
 std::vector<int> shared_data;	// Shared data
 
+/** @brief Publishes one value under the lock, sets the ready flag, then notifies the consumer. */
 void producer()
 {
     {
@@ -43,6 +48,7 @@ void producer()
                      // or cv.notify_all() to wake all waiting threads
 }
 
+/** @brief Waits on the condition variable (predicate form, so spurious wake-ups are safe) and consumes the value. */
 void consumer()
 {
     std::unique_lock<std::mutex> lock(mtx); // we need more control over the lock
@@ -53,6 +59,10 @@ void consumer()
     std::cout << "Consumer: received -> " << value << '\n';
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::thread t1(consumer); // Start consumer thread first

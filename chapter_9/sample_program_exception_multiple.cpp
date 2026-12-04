@@ -15,11 +15,21 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_exception_multiple.cpp
+ * @brief Handles different exception types with multiple catch blocks.
+ */
 // sample_program_exception_multiple.cpp
 // A simple C++ program demonstrating exception handling with multiple catch blocks.
 #include <iostream>
 #include <stdexcept>
 
+/**
+ * @brief Validates and "processes" a transaction amount.
+ * @param amount Transaction amount.
+ * @throws std::invalid_argument if @p amount is negative.
+ * @throws std::runtime_error if @p amount is zero.
+ */
 void validateTransaction(double amount)
 {
     if (amount < 0.0)
@@ -33,6 +43,10 @@ void validateTransaction(double amount)
     std::cout << "Transaction of " << amount << " processed successfully.\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     try

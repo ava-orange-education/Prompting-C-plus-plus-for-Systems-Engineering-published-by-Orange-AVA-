@@ -15,10 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file static_counter_demo.cpp
+ * @brief Shows a @c static local variable that keeps its value between function calls.
+ */
 // static_counter_demo.cpp
 #include <iostream>
 
 // Function with a static local variable
+/**
+ * @brief Increments a static call counter and prints it.
+ */
 void counter()
 {
     static int count = 0; // This retains its value between calls
@@ -26,6 +33,10 @@ void counter()
     std::cout << "Counter: " << count << "\n";
 }
 
+/**
+ * @brief Program entry point. Calls counter() three times.
+ * @return 0 on success.
+ */
 int main()
 {
     counter(); // Output: Counter: 1

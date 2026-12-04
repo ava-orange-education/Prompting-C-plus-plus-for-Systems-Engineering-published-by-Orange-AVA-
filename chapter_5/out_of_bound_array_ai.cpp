@@ -15,10 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file out_of_bound_array_ai.cpp
+ * @brief AI-generated out-of-bounds read on a C-style array.
+ * @warning Contains deliberate undefined behaviour.
+ */
 
 // out_of_bound_array_ai.cpp
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int numbers[3] = {1, 2, 3};

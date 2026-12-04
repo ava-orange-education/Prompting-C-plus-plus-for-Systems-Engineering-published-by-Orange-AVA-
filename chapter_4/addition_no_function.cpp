@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file addition_no_function.cpp
+ * @brief Adds two integers directly in @c main, for comparison with function_addition.cpp.
+ */
 
 // addition_no_function.cpp
 // This program adds two integers without using a function and prints the result.
 
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     const int firstNum = 5, secondNum = 3;

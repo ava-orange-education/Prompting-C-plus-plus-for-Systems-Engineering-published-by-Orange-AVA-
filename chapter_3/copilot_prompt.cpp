@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file copilot_prompt.cpp
+ * @brief The menu program GitHub Copilot produced from a comment prompt.
+ */
 // auto_generated_menu.cpp
 // Create a switch menu for 3 user options with break and default
 #include <iostream>
 using namespace std;
 
+/**
+ * @brief Program entry point. Shows the menu and reports which option was selected.
+ * @return 0 on success.
+ */
 int main()
 {
    int choice;

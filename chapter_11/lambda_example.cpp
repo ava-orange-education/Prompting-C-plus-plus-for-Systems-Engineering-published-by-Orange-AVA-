@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file lambda_example.cpp
+ * @brief A lambda that captures a threshold by value and flags high sensor readings.
+ */
 // File: lambda_example.cpp
 // Purpose: Demonstrate a simple lambda that checks if a sensor reading exceeds a threshold.
 
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     double threshold = 25.0;

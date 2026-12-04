@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file first_negative_break.cpp
+ * @brief Uses @c break to leave a loop early when a negative number is entered.
+ */
 
 // first_negative_break.cpp
 // This program prompts the user to enter up to 5 numbers.
 // If a negative number is entered
 #include <iostream>
+/**
+ * @brief Program entry point. Reads up to five numbers and stops at the first negative one.
+ * @return 0 on success.
+ */
 int main()
 {
     int number;

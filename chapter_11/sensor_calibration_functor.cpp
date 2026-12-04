@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sensor_calibration_functor.cpp
+ * @brief Calibrates sensor readings with a functor passed to @c std::transform.
+ */
 // sensor_calibration_functor.cpp
 // This code demonstrates the use of a functor to calibrate sensor readings.
 // The functor applies a calibration factor to raw sensor data.
@@ -22,20 +26,28 @@
 #include <iostream>
 #include <vector>
 
+/** @brief Functor that converts a raw sensor value to °C using a per-sensor calibration factor. */
 struct SensorCalibrator
 {
     double calibrationFactor;
 
+    /** @brief Constructs the calibrator. @param factor Multiplier applied to raw values. */
     SensorCalibrator(double factor) : calibrationFactor(factor)
     {
     }
 
+    /**
+     * @brief Calibrates one reading.
+     * @param rawValue Raw sensor value (scaled Kelvin).
+     * @return <tt>rawValue * calibrationFactor - 273.15</tt>, in °C.
+     */
     double operator()(double rawValue) const
     {
         return rawValue * calibrationFactor - 273.15;
     }
 };
 
+/** @brief Prints readings on one line. @param readings Values to print. */
 void printReadings(const std::vector<double> &readings)
 {
     for (double value : readings)
@@ -45,6 +57,10 @@ void printReadings(const std::vector<double> &readings)
     std::cout << '\n';
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<double> rawReadings = { 546.3, 548.1, 547.2, 549.0 }; // Raw sensor values

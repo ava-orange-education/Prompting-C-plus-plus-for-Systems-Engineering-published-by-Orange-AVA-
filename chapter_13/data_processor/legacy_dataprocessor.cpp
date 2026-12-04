@@ -15,6 +15,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file legacy_dataprocessor.cpp
+ * @brief A deliberately monolithic legacy data processor, used as a refactoring exercise.
+ * @details One class handles loading, validation, transformation and reporting, and depends on global
+ * state. This is the starting point for the refactoring discussion.
+ */
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -24,6 +30,7 @@
 #include <cctype>
 
 // Summary of processing work
+/** @brief Counters collected during a processing run. */
 struct ProcessingSummary
 {
     int lines = 0;
@@ -33,6 +40,7 @@ struct ProcessingSummary
 };
 
 // Full result object
+/** @brief Summary counters plus the generated report text. */
 struct ProcessingResult
 {
     ProcessingSummary summary;
@@ -40,12 +48,19 @@ struct ProcessingResult
 };
 
 // A legacy utility function with global state
+/// Warning count above which the report adds a threshold notice (global state, on purpose).
 static int GLOBAL_WARNING_THRESHOLD = 3;
 
 // Legacy class doing everything
+/** @brief Legacy all-in-one processor: load, validate, transform, then report. */
 class DataProcessor
 {
   public:
+    /**
+     * @brief Runs the whole pipeline on a file.
+     * @param fileName Input file. If it cannot be opened, 50 synthetic lines are used instead.
+     * @return Summary counters and report lines.
+     */
     ProcessingResult run(const std::string &fileName)
     {
         ProcessingResult result;
@@ -67,6 +82,12 @@ class DataProcessor
     }
 
   private:
+    /**
+     * @brief Reads all lines of @p fileName into @p buffer, or generates synthetic lines if the file is missing.
+     * @param fileName Input file.
+     * @param[out] buffer Receives the lines.
+     * @param[in,out] result Its line count is updated.
+     */
     void loadFile(const std::string &fileName,
                   std::vector<std::string> &buffer,
                   ProcessingResult &result)
@@ -92,6 +113,11 @@ class DataProcessor
         result.summary.lines = static_cast<int>(buffer.size());
     }
 
+    /**
+     * @brief Counts errors (empty or non-printable lines) and warnings (long lines, or lines containing "WARN").
+     * @param buffer Lines to check.
+     * @param[in,out] result Its error and warning counts are updated.
+     */
     void validateLines(const std::vector<std::string> &buffer,
                        ProcessingResult &result)
     {
@@ -135,6 +161,11 @@ class DataProcessor
         }
     }
 
+    /**
+     * @brief Trims and upper-cases each line in place, with a simulated expensive step on every 7th line.
+     * @param[in,out] buffer Lines to transform.
+     * @param[in,out] result Its transformed count is updated.
+     */
     void transformLines(std::vector<std::string> &buffer,
                         ProcessingResult &result)
     {
@@ -175,6 +206,11 @@ class DataProcessor
         }
     }
 
+    /**
+     * @brief Builds a timestamped report, a compact summary and an optional threshold warning.
+     * @param[in,out] result Receives the report lines.
+     * @param buffer Transformed lines; the first five are previewed.
+     */
     void generateReport(ProcessingResult &result,
                         const std::vector<std::string> &buffer)
     {
@@ -214,6 +250,10 @@ class DataProcessor
 };
 
 // Simple demonstration test-like main
+/**
+ * @brief Program entry point. Runs the processor on a missing file and prints the summary.
+ * @return 0 on success.
+ */
 int main()
 {
     DataProcessor p;

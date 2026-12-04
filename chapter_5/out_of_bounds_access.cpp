@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file out_of_bounds_access.cpp
+ * @brief Shows that @c std::array::operator[] does no bounds checking.
+ * @warning Contains deliberate undefined behaviour (index 5 of a 3-element array).
+ */
 
 // out_of_bounds_access.cpp
 // This program demonstrates out-of-bounds access on a std::array
@@ -23,6 +28,10 @@
 #include <array>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::array<int, 3> data = {1, 2, 3};

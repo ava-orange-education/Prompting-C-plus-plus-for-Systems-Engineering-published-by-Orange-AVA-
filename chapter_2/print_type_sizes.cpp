@@ -15,9 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file print_type_sizes.cpp
+ * @brief Prints the size in bytes of each fundamental C++ type on this platform.
+ */
 // print_type_sizes.cpp
 
 #include <iostream>
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Size of char: " << sizeof(char) << " bytes"

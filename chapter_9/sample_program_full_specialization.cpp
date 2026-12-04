@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_full_specialization.cpp
+ * @brief Class template with a full specialization for @c std::string.
+ */
 // sample_program_full_specialization.cpp
 // Demonstrates a class template with full specialization for std::string.
 // This program defines a class template MyData that can hold a value of any 
@@ -23,12 +27,18 @@
 #include <iostream>
 #include <string>
 
+/**
+ * @brief Primary template: holds a value and reports its storage size.
+ * @tparam T Stored type.
+ */
 template<typename T>
 class MyData
 {
 public:
+    /** @brief Stores a copy of @p val. @param val Value to store. */
     explicit MyData(const T& val) : data{val} {}   // **const reference**
 
+    /** @brief Returns @c sizeof(T). */
     std::size_t getMyDataSize() const              // **std::size_t**
     {
         return sizeof(data);
@@ -38,12 +48,15 @@ private:
     T data;
 };
 
+/** @brief Full specialization for @c std::string: reports the string length, not @c sizeof. */
 template<>
 class MyData<std::string>
 {
 public:
+    /** @brief Stores a copy of @p str. @param str String to store. */
     explicit MyData(const std::string& str) : data{str} {}
 
+    /** @brief Returns the number of characters in the stored string. */
     std::size_t getMyDataSize() const
     {
         return data.size();   // logical size of string content
@@ -53,6 +66,10 @@ private:
     std::string data;
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     MyData<int> d1(10);

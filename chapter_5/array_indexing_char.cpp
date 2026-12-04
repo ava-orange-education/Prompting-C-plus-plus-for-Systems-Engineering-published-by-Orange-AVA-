@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file array_indexing_char.cpp
+ * @brief Declares a @c char array and reads each element by index.
+ */
 
 // array_indexing_char.cpp
 // This program demonstrates how to declare a char array and access its elements using indexing in C++.
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Declare and initialise a char array

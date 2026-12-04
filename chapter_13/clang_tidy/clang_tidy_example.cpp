@@ -15,17 +15,26 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file clang_tidy_example.cpp
+ * @brief An implicit narrowing conversion for clang-tidy to detect.
+ */
 // clang_tidy_example.cpp
 // This program contains a subtle issue detectable by clang-tidy.
 // It is intended for static analysis using clang-tidy.
 
 #include <iostream>
 
+/** @brief Returns @p a + @p b. @param a First operand. @param b Second operand. */
 int add(int a, int b)
 {
     return a + b;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     double value = 42.7;

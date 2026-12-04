@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sensor_aggregator.cpp
+ * @brief Sensor data aggregator: an intermediate version with a defaulted move constructor and transmit() taking an rvalue reference.
+ * @see sensor_data_aggregator.cpp for the final version.
+ */
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -31,19 +36,28 @@
 #include <vector>
 
 // Move-only DataPacket that stores sensor readings, a timestamp, and a sensor ID.
+/** @brief Move-only container of calibrated sensor readings, a capture timestamp and a sensor ID. */
 class DataPacket
 {
   public:
+    /// Clock type used for packet timestamps.
     using time_point = std::chrono::system_clock::time_point;
 
     DataPacket() = default;
 
+    /**
+     * @brief Constructs a packet, moving the readings and the ID into place.
+     * @param readings Calibrated, validated readings (taken by value, then moved in).
+     * @param timestamp Capture time.
+     * @param sensorId Identifier of the source sensor.
+     */
     DataPacket(std::vector<float> readings, time_point timestamp, std::string sensorId)
         : readings_(std::move(readings)), timestamp_(timestamp), sensorId_(std::move(sensorId))
     {
     }
 
     // Move operations (noexcept)
+    /** @brief Defaulted move constructor. The moved-from packet is left valid but unspecified. */
     DataPacket(DataPacket &&) noexcept = default;
     DataPacket &operator=(DataPacket &&) noexcept = default;
 
@@ -52,20 +66,24 @@ class DataPacket
     DataPacket &operator=(const DataPacket &) = delete;
 
     // Check whether the packet contains any readings
+    /** @brief Returns @c true if the packet holds no readings. */
     [[nodiscard]] bool empty() const noexcept
     {
         return readings_.empty();
     }
 
     // Accessors
+    /** @brief Returns the stored readings. */
     [[nodiscard]] const std::vector<float> &readings() const noexcept
     {
         return readings_;
     }
+    /** @brief Returns the capture timestamp. */
     [[nodiscard]] time_point timestamp() const noexcept
     {
         return timestamp_;
     }
+    /** @brief Returns the sensor identifier. */
     [[nodiscard]] const std::string &sensorId() const noexcept
     {
         return sensorId_;
@@ -73,6 +91,10 @@ class DataPacket
 
     // Serialize to a single-line string: "<sensorId> | <ISO8601 UTC> | <v1> <v2> ..."
     // Works when the packet is empty or has been moved-from.
+    /**
+     * @brief Formats the packet as <tt>"<sensorId> | <ISO-8601 UTC> | <v1> <v2> ..."</tt>.
+     * @return The formatted line, with "-" for an unset timestamp or no readings.
+     */
     [[nodiscard]] std::string serialize() const
     {
         std::ostringstream oss;
@@ -121,6 +143,7 @@ class DataPacket
     }
 
     // Print the same summary line to std::cout
+    /** @brief Prints serialize() to @c std::cout. */
     void print_summary() const
     {
         std::cout << serialize() << '\n';
@@ -133,6 +156,7 @@ class DataPacket
 };
 
 // Calibration parameters for simple linear calibration: scale * value + offset
+/** @brief Parameters for linear calibration: <tt>value * scale + offset</tt>. */
 struct CalibrationParams
 {
     float scale = 1.0f;
@@ -140,13 +164,16 @@ struct CalibrationParams
 };
 
 // Functor that applies calibration to a reading. Preserves NaN/infinite values.
+/** @brief Functor that applies linear calibration and passes NaN and infinite values through unchanged. */
 struct Calibrator
 {
     CalibrationParams params;
+    /** @brief Constructs the calibrator. @param p Calibration parameters. */
     explicit Calibrator(CalibrationParams p) noexcept : params(p)
     {
     }
 
+    /** @brief Calibrates one value. @param value Raw reading. @return Calibrated reading, or @p value unchanged if it is not finite. */
     float operator()(float value) const noexcept
     {
         if (!std::isfinite(value))
@@ -156,6 +183,7 @@ struct Calibrator
 };
 
 // Range specifying inclusive valid bounds for readings
+/** @brief Inclusive range of acceptable reading values. */
 struct ValidRange
 {
     float min;
@@ -164,6 +192,12 @@ struct ValidRange
 
 // Filter readings: return only finite values within [min, max].
 // Implemented by copying the input and using std::remove_if with a lambda.
+/**
+ * @brief Keeps only finite readings within [r.min, r.max] (erase-remove idiom with @c std::ranges::remove_if).
+ * @param in Input readings.
+ * @param r Accepted range.
+ * @return A new vector of valid readings.
+ */
 [[nodiscard]] std::vector<float> filter_readings(const std::vector<float> &in, ValidRange r)
 {
     std::vector<float> out = in;
@@ -172,6 +206,14 @@ struct ValidRange
     return out;
 }
 
+/**
+ * @brief Calibrates, filters and packages raw readings.
+ * @param raw Raw sensor readings.
+ * @param cp Calibration parameters.
+ * @param vr Accepted value range.
+ * @param sensorId Sensor identifier (moved into the packet).
+ * @return A DataPacket, or @c std::nullopt if no readings survive filtering.
+ */
 [[nodiscard]] std::optional<DataPacket> process_pipeline(const std::vector<float> &raw, CalibrationParams cp,
                                                          ValidRange vr, std::string sensorId)
 {
@@ -193,6 +235,11 @@ struct ValidRange
     return std::make_optional<DataPacket>(std::move(filtered), now, std::move(sensorId));
 }
 
+/**
+ * @brief Simulates transmitting a packet.
+ * @param packet Packet to send. Because it binds by rvalue reference, nothing is actually moved,
+ * so the caller's packet is unchanged afterwards.
+ */
 void transmit(DataPacket &&packet)
 {
     std::cout << "Transmitting packet: ";
@@ -202,6 +249,10 @@ void transmit(DataPacket &&packet)
     std::cout << "Payload size: " << payload.size() << " bytes\n";
 }
 
+/**
+ * @brief Program entry point. Runs the pipeline for two simulated sensors, transmits each packet and prints it before and after the move.
+ * @return 0 on success.
+ */
 int main()
 {
     using std::chrono::system_clock;

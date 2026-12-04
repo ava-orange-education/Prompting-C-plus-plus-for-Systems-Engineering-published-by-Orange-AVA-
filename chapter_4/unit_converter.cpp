@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file unit_converter.cpp
+ * @brief A modular, menu-driven unit converter with forward declarations and input-buffer clearing.
+ */
 
 // unit_converter.cpp
 // Demonstrates modular unit conversion with a menu-driven interface.
@@ -22,15 +26,41 @@
 #include <limits>
 
 // Function declarations
+/** @brief Prints the conversion menu. */
 void displayMenu();
+/**
+ * @brief Converts kilometres to miles.
+ * @param km Distance in kilometres.
+ * @return Distance in miles.
+ */
 double kmToMiles(double km);
+/**
+ * @brief Converts miles to kilometres.
+ * @param miles Distance in miles.
+ * @return Distance in kilometres.
+ */
 double milesToKm(double miles);
+/**
+ * @brief Converts degrees Celsius to degrees Fahrenheit.
+ * @param celsius Temperature in °C.
+ * @return Temperature in °F.
+ */
 double celsiusToFahrenheit(double celsius);
+/**
+ * @brief Converts degrees Fahrenheit to degrees Celsius.
+ * @param fahrenheit Temperature in °F.
+ * @return Temperature in °C.
+ */
 double fahrenheitToCelsius(double fahrenheit);
+/** @brief Clears the error state of @c std::cin and discards the rest of the current line. */
 void clearInputBuffer();
 
 // Main function
 // This program provides a menu for converting between different units.
+/**
+ * @brief Program entry point. Runs the menu loop until the user chooses Exit.
+ * @return 0 on success.
+ */
 int main()
 {
     int choice;

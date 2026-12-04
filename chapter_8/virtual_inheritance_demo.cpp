@@ -15,11 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file virtual_inheritance_demo.cpp
+ * @brief Resolves the diamond problem with virtual inheritance.
+ * @see diamond_problem.cpp
+ */
 // virtual_inheritance_demo.cpp
 // Demonstrates how virtual inheritance resolves the diamond problem in C++
 
 #include <iostream>
 
+/** @brief Common virtual base class; only one subobject is shared. */
 class StaffMember
 {
   public:
@@ -29,18 +35,25 @@ class StaffMember
     }
 };
 
+/** @brief Intermediate class that inherits StaffMember virtually. */
 class Trainer : virtual public StaffMember
 {
 };
 
+/** @brief Intermediate class that inherits StaffMember virtually. */
 class Evaluator : virtual public StaffMember
 {
 };
 
+/** @brief Most-derived class with a single StaffMember subobject. */
 class TrainingCoordinator : public Trainer, public Evaluator
 {
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     TrainingCoordinator coordinator;

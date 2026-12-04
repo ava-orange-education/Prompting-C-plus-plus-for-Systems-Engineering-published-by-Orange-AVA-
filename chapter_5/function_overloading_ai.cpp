@@ -15,6 +15,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file function_overloading_ai.cpp
+ * @brief AI-generated set of overloaded @c print functions (copy used in this chapter).
+ * @note A string literal passed on its own to @c print selects the @c bool overload, not the
+ * @c std::string one, because a standard conversion beats a user-defined conversion.
+ */
 
 // Write multiple overloaded versions of a function named 'print' in C++.
 // Each version should take a different type or number of arguments.
@@ -24,31 +30,45 @@
 using namespace std;
 
 // Overloaded function to print an integer
+/** @brief Prints an integer. @param value Value to print. */
 void print(int value)
 {
     cout << "Integer: " << value << endl;
 }
 
+/** @brief Prints a double. @param value Value to print. */
 void print(double value)
 {
     cout << "Double: " << value << endl;
 }
+/**
+ * @brief Prints an integer followed by some text.
+ * @param value Integer to print.
+ * @param text Text to print.
+ */
 void print(int value, const string &text)
 {
     cout << "Integer: " << value << ", Text: " << text << endl;
 }
+/** @brief Prints a string. @param text Text to print. */
 void print(const string &text)
 {
     cout << "Text: " << text << endl;
 }
+/** @brief Prints a character. @param value Character to print. */
 void print(char value)
 {
     cout << "Character: " << value << endl;
 }
+/** @brief Prints a boolean as "true" or "false". @param value Value to print. */
 void print(bool value)
 {
     cout << "Boolean: " << (value ? "true" : "false") << endl;
 }
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     print(42);                 // Calls the int version

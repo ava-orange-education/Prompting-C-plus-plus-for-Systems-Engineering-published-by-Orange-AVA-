@@ -15,8 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file initialisation_styles.cpp
+ * @brief Compares copy, direct and uniform (brace) initialisation.
+ * @note The narrowing brace initialisation and the redefinition of @c c are intentional
+ * compile errors used in the text.
+ */
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Copy initialisation - allows implicit narrowing

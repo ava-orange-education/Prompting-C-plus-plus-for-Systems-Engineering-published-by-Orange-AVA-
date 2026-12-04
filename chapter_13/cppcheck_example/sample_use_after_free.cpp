@@ -15,11 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_use_after_free.cpp
+ * @brief A use-after-free for Cppcheck to detect.
+ * @warning Contains deliberate undefined behaviour.
+ */
 // sample_use_after_free.cpp
 // This code contains a use-after-free error.
 // It is intended to be used for testing static analysis tools like Cppcheck.
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int *value = new int(42); // allocate memory

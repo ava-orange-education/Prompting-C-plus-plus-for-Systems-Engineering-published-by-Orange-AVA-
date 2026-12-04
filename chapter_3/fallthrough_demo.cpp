@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file fallthrough_demo.cpp
+ * @brief Shows unintended fall-through when @c break statements are missing from a @c switch.
+ */
 
 // fallthrough_demo.cpp
 // Demonstrates what happens when break statements are missing in a switch-case
@@ -22,6 +26,10 @@
 
 #include <iostream>
 
+/**
+ * @brief Program entry point. Selects case 2, which then falls through into case 3.
+ * @return 0 on success.
+ */
 int main()
 {
     int option = 2;

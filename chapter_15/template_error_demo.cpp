@@ -15,15 +15,25 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file template_error_demo.cpp
+ * @brief Shows the long template error produced when @c std::sort is used on a type without @c operator<.
+ * @note This file intentionally does not compile.
+ */
 #include <iostream>
 #include <vector>
 #include <algorithm>
 
+/** @brief A workflow task with an ID but no ordering operator. */
 struct Task {
     int id;
     Task(int i) : id(i) {}
 };
 
+/**
+ * @brief Program entry point containing the deliberately ill-formed @c std::sort call.
+ * @return 0 on success (not reachable, because the file does not compile).
+ */
 int main() {
     std::vector<Task> workflow;
     workflow.push_back(Task(10));

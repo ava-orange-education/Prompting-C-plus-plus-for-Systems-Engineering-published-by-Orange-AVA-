@@ -15,11 +15,22 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_ub_not_fixable_by_error_codes.cpp
+ * @brief Shows that an error code returned after undefined behaviour has already happened cannot undo the damage.
+ * @warning Contains a deliberate buffer overflow.
+ */
 #include <array>
 #include <cstdint>
 #include <cstring>
 #include <iostream>
 
+/**
+ * @brief Copies a 9-byte header into @p dst and only checks the capacity afterwards (deliberate bug).
+ * @param dst Destination buffer.
+ * @param capacity Size of @p dst in bytes.
+ * @return @c false if @p capacity was too small; by then the overflow has already happened.
+ */
 bool writeHeader(char *dst, std::size_t capacity)
 {
     // Intentionally long header (includes terminating null)
@@ -38,6 +49,10 @@ bool writeHeader(char *dst, std::size_t capacity)
     return true;
 }
 
+/**
+ * @brief Program entry point. Writes the header into an 8-byte buffer next to a guard value.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     // Small buffer next to a "guard" to reveal possible memory corruption.

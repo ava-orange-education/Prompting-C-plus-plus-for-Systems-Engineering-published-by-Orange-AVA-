@@ -15,30 +15,42 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file unique_ptr_intro.cpp
+ * @brief Shows exclusive ownership and automatic cleanup with @c std::unique_ptr.
+ */
 // unique_ptr_intro.cpp
 // Demonstrates basic usage of std::unique_ptr
 
 #include <iostream>
 #include <memory>
 
+/** @brief A dummy resource that logs when it is acquired (constructed) and released (destroyed). */
 class Resource
 {
   public:
+    /** @brief Acquires the resource. */
     Resource()
     {
         std::cout << "Resource acquired\n";
     }
+    /** @brief Releases the resource. */
     ~Resource()
     {
         std::cout << "Resource released\n";
     }
 
+    /** @brief Prints a greeting, to show that the resource is usable. */
     void sayHello() const
     {
         std::cout << "Hello from Resource!\n";
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::unique_ptr<Resource> ptr{new Resource()}; // ptr owns the Resource

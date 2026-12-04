@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file mock_example.cpp
+ * @brief GoogleMock tests used with debugging tools; one test leaks memory on purpose for Valgrind or ASan to find.
+ * @note Link with @c gmock_main.
+ */
 // mock_example.cpp
 // This code demonstrates the use of Google Mock to create a mock class
 // and set expectations for its methods. It is intended to be used for
@@ -23,19 +28,28 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
 
+/** @brief Interface for a sensor that returns integer readings. */
 class SensorReader
 {
   public:
     virtual ~SensorReader() = default;
+    /** @brief Returns the current reading. */
     virtual int readValue() = 0;
 };
 
+/** @brief GoogleMock implementation of SensorReader. */
 class MockSensorReader : public SensorReader
 {
   public:
     MOCK_METHOD(int, readValue, (), (override));
 };
 
+/**
+ * @brief Reads a value and doubles it.
+ * @param reader Sensor to read.
+ * @return Twice the reading.
+ * @throws std::runtime_error if the reading is negative.
+ */
 int processReading(SensorReader &reader)
 {
     int value = reader.readValue();
@@ -46,6 +60,7 @@ int processReading(SensorReader &reader)
     return value * 2;
 }
 
+/** @brief Checks that a reading of 21 becomes 42. */
 TEST(SensorTests, DoublesPositiveReading)
 {
     MockSensorReader mock;
@@ -56,6 +71,7 @@ TEST(SensorTests, DoublesPositiveReading)
     EXPECT_EQ(result, 42);
 }
 
+/** @brief Leaks a heap array on purpose so that leak detectors have something to report. */
 TEST(SensorTests, MemoryLeakDemo)
 {
     new int[1000]; // deliberate memory leak for demonstration

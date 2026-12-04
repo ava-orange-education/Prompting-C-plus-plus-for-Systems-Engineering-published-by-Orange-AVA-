@@ -15,15 +15,30 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_program_template_instantiation.cpp
+ * @brief Shows a function template being instantiated for @c int and @c double.
+ */
 // sample_program_template_instantiation.cpp
 // A simple C++ program that demonstrates explicit template instantiation.
 #include <iostream>
 
+/**
+ * @brief Adds two values of the same type.
+ * @tparam T Operand type; it must support @c operator+.
+ * @param a First operand.
+ * @param b Second operand.
+ * @return @p a + @p b.
+ */
 template <typename T> T add(T a, T b)
 {
     return a + b; // requires '+' to be valid for T
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int x = add<int>(3, 4);           // Instantiates add<int>

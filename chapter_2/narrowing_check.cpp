@@ -15,7 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file narrowing_check.cpp
+ * @brief Implicit double-to-int narrowing that @c -Wconversion reports as a warning.
+ */
 // With -Wconversion
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int y = 4.2; // Warning: conversion from 'double' to 'int' may alter its value

@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file number_sequence_printer.cpp
+ * @brief Prints 1 to 10 with a @c for loop.
+ */
 
 // number_sequence_printer.cpp
 // This program prints numbers from 1 to 10.
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Numbers from 1 to 10:\n";

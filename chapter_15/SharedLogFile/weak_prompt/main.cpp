@@ -15,9 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file main.cpp
+ * @brief Demo of SharedLogger (weak-prompt version): two threads write to one log file.
+ */
 #include "SharedLogger_weak_prompt.hpp"
 #include <thread>
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main() {
   SharedLogger logger("application.log");
 

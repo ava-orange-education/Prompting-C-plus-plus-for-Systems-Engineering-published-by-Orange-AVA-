@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file functor_state_vs_stateless.cpp
+ * @brief Compares a stateless functor with a stateful functor.
+ */
 // functor_state_vs_stateless.cpp
 // This code demonstrates the difference between stateful and stateless functors in C++.
 // A stateless functor does not maintain any internal state, while a stateful functor does.
@@ -23,8 +27,10 @@
 #include <vector>
 
 // Stateless functor: squares its input without storing any state
+/** @brief Stateless functor that squares its input. */
 struct Square
 {
+    /** @brief Returns @p x squared. @param x Input value. */
     double operator()(double x) const
     {
         return x * x;
@@ -32,14 +38,17 @@ struct Square
 };
 
 // Stateful functor: counts how many times it is called
+/** @brief Stateful functor that counts how many times it has been called. */
 struct CallCounter
 {
     int count; // Internal state
 
+    /** @brief Starts the count at zero. */
     CallCounter() : count(0)
     {
     }
 
+    /** @brief Increments the call count and returns @p x unchanged. @param x Input value. */
     double operator()(double x)
     {
         ++count; // Increment state on each call
@@ -47,6 +56,10 @@ struct CallCounter
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<double> values = { 1.5, 2.0, 3.1, 4.7 };

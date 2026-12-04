@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file array_pointer_size.cpp
+ * @brief Shows that @c sizeof an array gives the size of the whole array, but @c sizeof a pointer to it gives only the pointer size.
+ */
 // array_pointer_pize.cpp
 // Demonstrates the size of an array and a pointer to an array in C++
 
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int arr[3] = {10, 20, 30}; // An array of 3 integers

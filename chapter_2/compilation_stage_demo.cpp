@@ -15,8 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file compilation_stage_demo.cpp
+ * @brief Shows a compiler warning (narrowing) and a compiler error (missing semicolon).
+ * @note This file intentionally does not compile.
+ */
 // compilation_stage_demo.cpp
 #include <iostream>
+/**
+ * @brief Program entry point containing a deliberate warning and a deliberate syntax error.
+ */
 int main()
 {
     int x = 3.14;            // Warning: narrowing conversion

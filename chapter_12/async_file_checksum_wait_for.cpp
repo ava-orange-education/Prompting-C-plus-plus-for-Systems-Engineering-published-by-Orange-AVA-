@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file async_file_checksum_wait_for.cpp
+ * @brief Like async_file_checksum.cpp, but uses @c std::future::wait_for to check whether the result is ready.
+ * @note Reads @c data_log.txt from the current working directory.
+ */
 // async_file_checksum_wait_for.cpp
 // This code demonstrates asynchronous file checksum computation in C++17.
 // A separate thread computes the checksum of a file while the main thread
@@ -28,6 +33,12 @@
 #include <thread>
 
 // Function that simulates reading a file and computing a checksum
+/**
+ * @brief Computes a simple additive checksum (the sum of all bytes) of a file.
+ * @param filename Path of the file to read.
+ * @return Sum of every byte, treated as unsigned.
+ * @throws std::runtime_error if the file cannot be opened.
+ */
 unsigned long compute_checksum(const std::string &filename)
 {
     std::ifstream file(filename, std::ios::binary);
@@ -47,6 +58,10 @@ unsigned long compute_checksum(const std::string &filename)
     return checksum;
 }
 
+/**
+ * @brief Program entry point. Prints the checksum only if it is ready within one second.
+ * @return 0 on success.
+ */
 int main()
 {
     std::cout << "Main: Launching checksum task asynchronously.\n";

@@ -15,11 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file name_hiding.cpp
+ * @brief Shows name hiding: base-class @c withdraw overloads are not found through a derived object.
+ */
 // name_hiding.cpp
 // Demonstrates name hiding in inheritance
 #include <iostream>
 #include <string>
 
+/** @brief Base class with two overloads of @c withdraw. */
 class Account
 {
   public:
@@ -33,6 +38,7 @@ class Account
     }
 };
 
+/** @brief Derived class whose @c withdraw(std::string) hides both base overloads (unless a @c using declaration brings them back). */
 class SavingsAccount : public Account
 {
   public:
@@ -43,6 +49,10 @@ class SavingsAccount : public Account
     // using Account::withdraw; // Uncomment to restore base overloads
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     SavingsAccount objSavingsAccount;

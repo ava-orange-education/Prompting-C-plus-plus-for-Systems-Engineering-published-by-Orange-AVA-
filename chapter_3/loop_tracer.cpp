@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file loop_tracer.cpp
+ * @brief A short @c while loop for tracing by hand. Prints 0 to 2.
+ */
 
 // loop_tracer.cpp
 // This program prints numbers from 0 to 2 using a while loop
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int x = 0;

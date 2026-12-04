@@ -18,10 +18,18 @@
  */
 // sample_map_config.cpp
 // Demonstrates basic usage of std::map to manage system configuration settings
+/**
+ * @file sample_map_config.cpp
+ * @brief Manages system configuration settings with @c std::map: insert, update, erase and find.
+ */
 #include <iostream>
 #include <map>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::map<std::string, std::string> systemConfig{ { "hostname", "server01" },

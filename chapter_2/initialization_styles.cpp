@@ -15,7 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file initialization_styles.cpp
+ * @brief Compares copy, direct and uniform (brace) initialisation, and how each one handles narrowing.
+ */
 #include <iostream>
+/**
+ * @brief Program entry point. Initialises three integers in different styles and prints them.
+ * @return 0 on success.
+ */
 int main()
 {
     // Copy initialisation - allows implicit narrowing

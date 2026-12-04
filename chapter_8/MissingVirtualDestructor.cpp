@@ -15,12 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file MissingVirtualDestructor.cpp
+ * @brief Shows why a polymorphic base class needs a virtual destructor.
+ * @note As committed, @c ~Base() is declared @c virtual, so @c ~Derived() does run. Remove @c virtual to
+ * reproduce the problem that the comments describe.
+ */
 // MissingVirtualDestructor.cpp
 // Demonstrates incorrect destruction when the base destructor is not virtual
 
 #include <iostream>
 #include <memory>
 
+/** @brief Polymorphic base class used to show destruction order. */
 class Base
 {
   public:
@@ -31,24 +38,31 @@ class Base
     }
 };
 
+/** @brief Derived class that owns a heap buffer, which leaks if its destructor is skipped. */
 class Derived : public Base
 {
   private:
     std::unique_ptr<int[]> data;
 
   public:
+    /** @brief Allocates the buffer. */
     Derived()
     {
         data = std::make_unique<int[]>(100);
         std::cout << "Derived constructor\n";
     }
 
+    /** @brief Logs destruction; the buffer is released by its @c unique_ptr. */
     ~Derived()
     {
         std::cout << "Derived destructor\n";
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::unique_ptr<Base> ptr = std::make_unique<Derived>();

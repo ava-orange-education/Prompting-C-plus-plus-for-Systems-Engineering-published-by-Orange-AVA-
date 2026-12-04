@@ -15,21 +15,31 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file lvalue_rvalue_references.cpp
+ * @brief Shows which expressions bind to lvalue references and which bind to rvalue references.
+ */
 // lvalue_rvalue_references.cpp
 // Demonstrates the use of lvalue and rvalue references in function parameters.
 #include <iostream>
 #include <string>
 
+/** @brief Accepts only modifiable lvalues. @param str Named string. */
 void processLvalue(std::string &str)
 {
     std::cout << "Lvalue reference: " << str << "\n";
 }
 
+/** @brief Accepts only rvalues (temporaries or moved-from objects). @param str Temporary string. */
 void processRvalue(std::string &&str)
 {
     std::cout << "Rvalue reference: " << str << "\n";
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::string persistent = "C++11"; // lvalue: named variable

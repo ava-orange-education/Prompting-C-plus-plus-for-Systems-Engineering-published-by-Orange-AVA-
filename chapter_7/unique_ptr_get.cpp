@@ -15,6 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file unique_ptr_get.cpp
+ * @brief Uses @c unique_ptr::get() to pass a managed buffer to the C @c send() API.
+ * @note POSIX only. Expects a TCP server listening on 127.0.0.1:8080.
+ */
 // unique_ptr_get.cpp
 // Demonstrates unique_ptr::get() with send() needing a raw buffer
 // Note: This example assumes a POSIX-like environment for socket operations
@@ -26,6 +31,10 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+/**
+ * @brief Program entry point. Connects, sends a greeting and closes the socket.
+ * @return 0 on success, 1 on any socket error.
+ */
 int main()
 {
     // Create a socket

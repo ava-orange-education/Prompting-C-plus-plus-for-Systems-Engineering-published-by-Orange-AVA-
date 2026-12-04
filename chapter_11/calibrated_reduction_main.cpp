@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file calibrated_reduction_main.cpp
+ * @brief A custom reduction: @c std::accumulate with a calibrating functor over telemetry data.
+ */
 // calibrated_reduction_main.cpp
 // This code demonstrates a custom reduction operation using a functor to process
 // high-frequency telemetry data in C++17.
@@ -22,15 +26,24 @@
 #include <vector>
 #include <iostream>
 
+/** @brief Binary functor for @c std::accumulate that calibrates each raw reading and converts it to °C. */
 struct CalibratedAccumulator
 {
+    /// Calibration multiplier applied to each raw reading.
     double factor;
 
+    /** @brief Constructs the accumulator. @param f Calibration factor. */
     explicit CalibratedAccumulator(double f)
         : factor(f)
     {
     }
 
+    /**
+     * @brief Adds one calibrated reading to the running total.
+     * @param acc Running total so far.
+     * @param raw Raw reading (scaled Kelvin).
+     * @return @p acc + (@p raw * factor - 273.15).
+     */
     double operator()(double acc, double raw) const
     {
         constexpr double kelvinToCelsius = 273.15;
@@ -38,6 +51,10 @@ struct CalibratedAccumulator
     }
 };
 
+/**
+ * @brief Program entry point. Prints the mean calibrated temperature.
+ * @return 0 on success, 1 if there is no data.
+ */
 int main()
 {
     // High-frequency telemetry data (example values)

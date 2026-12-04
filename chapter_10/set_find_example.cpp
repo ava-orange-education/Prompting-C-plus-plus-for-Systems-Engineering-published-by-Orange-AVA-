@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file set_find_example.cpp
+ * @brief Looks up a user ID in a @c std::set with @c find().
+ */
 // set_find_example.cpp
 // This program demonstrates how to search for a user ID in a std::set using find().
 
@@ -22,6 +26,10 @@
 #include <set>
 #include <string>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::set<std::string> userIDs

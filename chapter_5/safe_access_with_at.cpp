@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file safe_access_with_at.cpp
+ * @brief Shows bounds-checked element access with @c std::array::at().
+ */
 
 // safe_access_with_at.cpp
 // This program demonstrates the use of the at() method in std::array
@@ -22,6 +26,10 @@
 #include <array>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::array<int, 3> data = {10, 20, 30};

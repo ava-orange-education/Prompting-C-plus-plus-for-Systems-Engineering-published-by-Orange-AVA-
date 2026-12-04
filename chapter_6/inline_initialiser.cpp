@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file inline_initialiser.cpp
+ * @brief Combines default member initialisers declared in the class with constructor initialiser lists.
+ */
 // inline_initialiser.cpp
 // This file demonstrates the use of in-class member initialisers and constructor member initialiser lists in C++.
 // The Animal class has three member variables: m_colour, m_habitat, and m_id.
@@ -23,20 +27,29 @@
 #include <iostream>
 #include <string>
 
+/** @brief An animal whose members have default values declared in the class. */
 class Animal
 {
   public:
     // Default constructor: uses in-class member initialisers.
+    /** @brief Default constructor; every member keeps its default value. */
     Animal()
     {
     }
 
     // Parameterised constructor: member initialiser list overrides in-class defaults.
+    /**
+     * @brief Constructs an animal, overriding the default member values.
+     * @param id Identifier.
+     * @param colour Colour description.
+     * @param habitat Habitat description.
+     */
     Animal(int id, const std::string &colour, const std::string &habitat)
         : m_colour{colour}, m_habitat{habitat}, m_id{id}
     {
     }
 
+    /** @brief Prints all members. */
     void printInfo() const
     {
         std::cout << "Animal{id=" << m_id
@@ -50,6 +63,10 @@ class Animal
     const int m_id{0}; // in-class initialisation, overridden by constructor list
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     Animal a;

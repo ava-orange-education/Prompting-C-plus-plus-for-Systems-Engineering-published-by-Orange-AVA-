@@ -15,23 +15,31 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_sensor_reading_emplace_back.cpp
+ * @brief Compares @c push_back (which copies) with @c emplace_back (which constructs in place) by logging special member calls.
+ */
 // sample_sensor_reading_emplace_back.cpp
 // Demonstrates the difference between push_back and emplace_back with a class
 #include <iostream>
 #include <string>
 #include <vector>
 
+/** @brief A sensor value with a unit. Logs construction, copies and moves. */
 class SensorReading
 {
   public:
+    /** @brief Copy constructor (logs only; does not copy the data members). */
     SensorReading(const SensorReading &)
     {
         std::cout << "SensorReading copied\n";
     }
+    /** @brief Move constructor (logs only; does not move the data members). */
     SensorReading(SensorReading &&) noexcept
     {
         std::cout << "SensorReading moved\n";
     }
+    /** @brief Constructs a reading. @param value Measured value. @param unit Unit of measurement. */
     SensorReading(double value, const std::string &unit) : m_value(value), m_unit(unit)
     {
         std::cout << "SensorReading constructed\n";
@@ -42,6 +50,10 @@ class SensorReading
     std::string m_unit;
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<SensorReading> readings;

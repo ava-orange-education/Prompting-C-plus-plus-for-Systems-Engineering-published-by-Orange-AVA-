@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_trace_usage.cpp
+ * @brief Example use of the TRACE and TRACE_SCOPE macros from debug.h.
+ */
 // sample_trace_usage.cpp
 // Example usage of the debug tracing utility
 #define ENABLE_DEBUG_TRACE // Define this before including debug.h
@@ -22,6 +26,7 @@
 #include <string>
 #include <vector>
 
+/** @brief Traces entry and exit, then logs whether the transaction is valid. @param id Transaction ID (negative IDs are invalid). */
 void process_transaction(int id)
 {
     TRACE_SCOPE; // Automatically logs entry and exit
@@ -35,6 +40,10 @@ void process_transaction(int id)
     TRACE("Processing transaction: " << id);
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     TRACE_SCOPE;

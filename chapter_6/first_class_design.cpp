@@ -33,12 +33,18 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * @file first_class_design.cpp
+ * @brief A first class design: an Animal with private properties and public setters and display functions.
+ * @note Header-only illustration without @c main; the commented-out block shows the equivalent @c struct.
+ */
 #include <iostream>
 #include <string>
 // first_class_design.cpp
 // This file demonstrates a simple class design in C++.
 
 // Class definition for Animal
+/** @brief An animal described by its colour and habitat. */
 class Animal
 {
   private: // Properties are private to enforce encapsulation
@@ -47,22 +53,26 @@ class Animal
 
   public:
     // Setter methods
+    /** @brief Sets the colour. @param c Colour description. */
     void setColor(const std::string &c)
     {
         color = c;
     }
 
+    /** @brief Sets the habitat. @param h Habitat description. */
     void setHabitat(const std::string &h)
     {
         habitat = h;
     }
 
     // Getter methods (behaviours using properties)
+    /** @brief Prints the colour. */
     void showColor() const
     {
         std::cout << "This animal's color is " << color << ".\n";
     }
 
+    /** @brief Prints the habitat. */
     void showHabitat() const
     {
         std::cout << "This animal lives in " << habitat << ".\n";

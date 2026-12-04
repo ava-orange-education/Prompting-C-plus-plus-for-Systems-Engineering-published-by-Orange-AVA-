@@ -15,13 +15,22 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_find_if_even.cpp
+ * @brief Finds the first even element with @c std::find_if and a predicate function.
+ */
 // sample_find_if_even.cpp
 #include <algorithm>
 #include <iostream>
 #include <vector>
 
+/** @brief Predicate: returns @c true if @p n is even. @param n Value to test. */
 bool isEven(int n) { return n % 2 == 0; }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main() {
     std::vector<int> numbers{3, 7, 10, 15, 20};
     auto it = std::find_if(numbers.begin(), numbers.end(), isEven);

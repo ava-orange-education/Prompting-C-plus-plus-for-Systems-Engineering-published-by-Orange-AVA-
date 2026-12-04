@@ -15,16 +15,26 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_null_dereference.cpp
+ * @brief A null pointer dereference for static and dynamic analysis tools to find.
+ * @warning Contains deliberate undefined behaviour.
+ */
 // sample_null_dereference.cpp
 // This code demonstrates a potential null pointer dereference issue.
 // It is intended to be used for testing static analysis tools.
 #include <iostream>
 
+/** @brief Prints the first element without checking for null. @param data Pointer to at least one int (here null, on purpose). */
 void process(int *data)
 {
     std::cout << data[0] << "\n"; // Potential null pointer dereference
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int *ptr = nullptr; // Potential null pointer

@@ -15,16 +15,28 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file pass_by_pointer.cpp
+ * @brief Shows pass by pointer.
+ */
 
 // pass_by_pointer.cpp
 // This program demonstrates the concept of pass by pointer in C++.
 #include <iostream>
 
+/**
+ * @brief Increments the integer that @p x points to.
+ * @param[in,out] x Pointer to the value to increment (must not be null).
+ */
 void increment(int *x)
 {
     (*x)++; // Increment the value pointed to by x
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int c = 5;

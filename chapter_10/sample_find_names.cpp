@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_find_names.cpp
+ * @brief Searches a vector of names with @c std::find.
+ */
 // sample_find_names.cpp
 // Demonstrates finding a name in a vector using std::find
 #include <algorithm>
@@ -22,6 +26,10 @@
 #include <string>
 #include <vector>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<std::string> names{ "Alice", "Bob", "Charlie", "David" };

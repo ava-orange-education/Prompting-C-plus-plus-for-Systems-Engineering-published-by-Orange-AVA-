@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file fixed_number_printer.cpp
+ * @brief Prints 0 to 4 with a @c for loop.
+ */
 
 // fixed_number_printer.cpp
 // This program prints numbers from 0 to 4 using a for loop
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     for (int i = 0; i < 5; ++i)

@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file number_classification.cpp
+ * @brief Classifies a number as negative, zero or positive using nested @c if statements.
+ */
 
 // number_classification.cpp
 // This program classifies a number as negative, zero, or positive
@@ -22,6 +26,10 @@
 
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int number;

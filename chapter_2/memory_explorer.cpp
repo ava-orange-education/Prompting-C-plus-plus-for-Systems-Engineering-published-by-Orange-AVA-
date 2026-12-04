@@ -15,8 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file memory_explorer.cpp
+ * @brief Prints the value, memory address and size of an int, a double and a char.
+ */
 // memory_explorer.cpp
 #include <iostream>
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int i = 42;

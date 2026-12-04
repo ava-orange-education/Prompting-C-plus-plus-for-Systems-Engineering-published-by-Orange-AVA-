@@ -15,17 +15,26 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_transform_temperature.cpp
+ * @brief Converts Celsius values to Fahrenheit with @c std::transform.
+ */
 // sample_transform_temperature.cpp
 // Demonstrates using std::transform to convert Celsius to Fahrenheit
 #include <algorithm>
 #include <iostream>
 #include <vector>
 
+/** @brief Converts °C to °F. @param c Temperature in °C. @return Temperature in °F. */
 double toFahrenheit(double c)
 {
     return (c * 9.0 / 5.0) + 32.0;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     std::vector<double> celsius{ 0.0, 10.0, 20.0, 30.0 };

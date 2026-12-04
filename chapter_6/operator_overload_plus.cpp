@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file operator_overload_plus.cpp
+ * @brief Overloads @c operator+ as a member function.
+ */
 // operator_overload_plus.cpp
 // This file demonstrates operator overloading in C++.
 // It shows how to overload the + operator for a custom class Alpha.
@@ -24,28 +28,40 @@
 
 #include <iostream>
 
+/** @brief Wraps an int value that can be combined with @c +. */
 class Alpha
 {
   private:
     int m_value;
 
   public:
+    /** @brief Constructs the object. @param value Initial value. */
     explicit Alpha(int value) : m_value(value)
     {
     }
 
     // Member function to overload the + operator
+    /**
+     * @brief Adds two Alpha objects.
+     * @param other Right-hand operand.
+     * @return A new Alpha holding the sum of both values.
+     */
     Alpha operator+(const Alpha &other) const
     {
         return Alpha(m_value + other.m_value);
     }
 
+    /** @brief Prints the value. */
     void print() const
     {
         std::cout << m_value << '\n';
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     Alpha a(10);

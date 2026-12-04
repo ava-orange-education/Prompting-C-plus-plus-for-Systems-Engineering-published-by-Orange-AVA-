@@ -15,17 +15,26 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_find_if_even.cpp
+ * @brief Finds the first even element with @c std::find_if and a predicate function.
+ */
 // sample_find_if_even.cpp
 // Demonstrates finding the first even number in a vector using std::find_if
 #include <algorithm>
 #include <iostream>
 #include <vector>
 
+/** @brief Predicate: returns @c true if @p n is even. @param n Value to test. */
 bool isEven(int n)
 {
     return n % 2 == 0;
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     std::vector<int> numbers{ 3, 7, 10, 15, 20 };

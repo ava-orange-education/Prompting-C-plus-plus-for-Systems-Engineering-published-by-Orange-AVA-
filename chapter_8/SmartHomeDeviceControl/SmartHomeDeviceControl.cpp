@@ -1,3 +1,7 @@
+/**
+ * @file SmartHomeDeviceControl.cpp
+ * @brief Smart home device control system (Example 8.9): polymorphism, @c dynamic_cast downcasting and @c unique_ptr ownership.
+ */
 // Create SmartHomeDeviceControl.cpp with a top-of-file comment and the caption “Example 8.9: Smart Home Device Control
 // System”. Include "Light.hpp", "Thermostat.hpp", and "SecurityCamera.hpp", plus <iostream>, <memory>, <vector>.
 //  Define exactly one free utility function:
@@ -20,10 +24,18 @@
 #include <iostream>
 #include <memory>
 #include <vector>
+/**
+ * @brief Prints a device's name, critical flag and status.
+ * @param d Device to report on.
+ */
 static void audit(const Device &d)
 {
     std::cout << d.name() << (d.isCritical() ? " [critical]" : "") << " -> " << d.getStatus() << '\n';
 }
+/**
+ * @brief Program entry point. Switches all devices on, configures each through @c dynamic_cast, audits, then switches them off and audits again.
+ * @return 0 on success.
+ */
 int main()
 {
     std::vector<std::unique_ptr<Device>> devices;

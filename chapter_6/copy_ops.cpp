@@ -15,12 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file copy_ops.cpp
+ * @brief Shows the Rule of Three: a class that owns heap memory needs a deep-copying copy constructor, copy assignment operator and destructor.
+ */
 // copy_ops.cpp
 // Example X.X: Demonstrating copy constructor and copy assignment operator
 
 #include <cstring>
 #include <iostream>
 
+/** @brief A book that owns its title as a heap-allocated C string. */
 class Book
 {
   private:
@@ -28,6 +33,7 @@ class Book
 
   public:
     // Constructor
+    /** @brief Constructs a book by deep-copying the title. @param t Null-terminated title. */
     Book(const char *t)
     {
         title = new char[std::strlen(t) + 1];
@@ -36,6 +42,7 @@ class Book
     }
 
     // Copy constructor
+    /** @brief Copy constructor: deep-copies @p other's title. @param other Book to copy. */
     Book(const Book &other)
     {
         title = new char[std::strlen(other.title) + 1];
@@ -44,6 +51,11 @@ class Book
     }
 
     // Copy assignment operator
+    /**
+     * @brief Copy assignment: frees the current title, then deep-copies @p other's title.
+     * @param other Book to copy from.
+     * @return Reference to @c *this.
+     */
     Book &operator=(const Book &other)
     {
         if (this != &other)
@@ -57,18 +69,24 @@ class Book
     }
 
     // Destructor
+    /** @brief Releases the title buffer. */
     ~Book()
     {
         std::cout << "[dtor] Destroying book: " << title << "\n";
         delete[] title;
     }
 
+    /** @brief Prints the title. */
     void show() const
     {
         std::cout << "Book title: " << title << "\n";
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     Book b1("C++ Fundamentals");

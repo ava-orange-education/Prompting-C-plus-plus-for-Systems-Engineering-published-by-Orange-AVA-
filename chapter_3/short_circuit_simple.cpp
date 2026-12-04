@@ -15,12 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file short_circuit_simple.cpp
+ * @brief Shows short-circuit evaluation with @c && and @c ||.
+ */
 
 // short_circuit_simple.cpp
 // Demonstrates short-circuit evaluation with && and ||
 
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int a = 5;

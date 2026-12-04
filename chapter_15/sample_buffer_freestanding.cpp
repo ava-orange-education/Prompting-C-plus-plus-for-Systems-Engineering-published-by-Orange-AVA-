@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file sample_buffer_freestanding.cpp
+ * @brief A freestanding-friendly sort: in-place insertion sort on a stack buffer, with no heap allocation.
+ */
 // sample_buffer_freestanding.cpp
 //  A freestanding-compliant implementation.
 // This version respects environment constraints by avoiding 
@@ -22,6 +26,11 @@
 
 #include <cstddef>
 
+/**
+ * @brief Sorts readings into ascending order in place (insertion sort, O(1) extra space).
+ * @param[in,out] buffer Readings to sort; may be null if @p count < 2.
+ * @param count Number of elements in @p buffer.
+ */
 void sortSensorReadings(double* buffer, std::size_t count)
 {
     if (buffer == nullptr || count < 2)
@@ -45,6 +54,10 @@ void sortSensorReadings(double* buffer, std::size_t count)
     }
 }
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     // Allocation occurs on the stack, satisfying the zero-heap requirement.

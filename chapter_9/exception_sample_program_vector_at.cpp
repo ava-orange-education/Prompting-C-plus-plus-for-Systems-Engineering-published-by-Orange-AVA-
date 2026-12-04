@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file exception_sample_program_vector_at.cpp
+ * @brief Catches the @c std::out_of_range thrown by @c std::vector::at().
+ */
 // sample_program_vector_at_exception.cpp
 #include <iostream>
 #include <stdexcept>
 #include <vector>
 
+/**
+ * @brief Program entry point.
+ * @return 0 (implicit return from @c main).
+ */
 int main()
 {
     std::vector<int> numbers = {1, 2, 3};

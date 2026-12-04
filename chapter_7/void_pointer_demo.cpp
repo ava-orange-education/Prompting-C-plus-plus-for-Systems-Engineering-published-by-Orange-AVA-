@@ -15,10 +15,18 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file void_pointer_demo.cpp
+ * @brief Stores an address in a @c void* and casts it back with @c static_cast before dereferencing.
+ */
 // void_pointer_demo.cpp
 // Demonstrates the use of void pointers in C++
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     int value = 42;

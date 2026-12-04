@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file task_queue_move_forward.cpp
+ * @brief Overloads on lvalue and rvalue references, and adds a perfect-forwarding template, to queue tasks.
+ */
 // task_queue_move_forward.cpp
 // Demonstrates a TaskQueue class that uses lvalue and rvalue references
 // along with perfect forwarding to efficiently manage tasks.
@@ -24,12 +28,14 @@
 #include <utility>
 #include <vector>
 
+/** @brief A queue of task names that copies lvalues and moves rvalues. */
 class TaskQueue
 {
     std::vector<std::string> tasks;
 
   public:
     // Add lvalue (copy)
+    /** @brief Adds a task by copying it. @param task Named (lvalue) task. */
     void enqueue(std::string &task)
     {
         tasks.push_back(task);
@@ -37,6 +43,7 @@ class TaskQueue
     }
 
     // Add rvalue (move)
+    /** @brief Adds a task by moving it. @param task Temporary or moved-from task. */
     void enqueue(std::string &&task)
     {
         tasks.push_back(std::move(task));
@@ -44,12 +51,18 @@ class TaskQueue
     }
 
     // Template with perfect forwarding
+    /**
+     * @brief Adds a task, perfectly forwarding the argument (copy for lvalues, move for rvalues).
+     * @tparam T Deduced argument type (a forwarding reference).
+     * @param task Task to add; anything that can construct a @c std::string.
+     */
     template <typename T> void enqueue(T &&task)
     {
         tasks.push_back(std::forward<T>(task));
         std::cout << "Enqueued forwarded task: " << task << "\n";
     }
 
+    /** @brief Prints every queued task. */
     void printTasks() const
     {
         for (const auto &task : tasks)
@@ -59,6 +72,10 @@ class TaskQueue
     }
 };
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     TaskQueue queue;

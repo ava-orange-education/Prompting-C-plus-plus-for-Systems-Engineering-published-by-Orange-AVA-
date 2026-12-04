@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file c_style_string_strlen.cpp
+ * @brief Traverses a C-style string using a length computed once with @c std::strlen.
+ */
 
 // c_style_string_strlen.cpp
 // This program demonstrates efficient traversal of a C-style string
@@ -23,6 +27,10 @@
 #include <cstring> // Required for std::strlen
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     char name[] = "Alice";

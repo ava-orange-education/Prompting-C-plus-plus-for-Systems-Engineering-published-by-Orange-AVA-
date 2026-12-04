@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file usage_of_at_method.cpp
+ * @brief Catches the @c std::out_of_range thrown by @c std::array::at() for an invalid index.
+ */
 
 // usage_of_at_method.cpp
 // This program demonstrates the use of the at() method in std::array
@@ -22,6 +26,10 @@
 #include <array>
 #include <iostream>
 
+/**
+ * @brief Program entry point.
+ * @return 0 on success.
+ */
 int main()
 {
     std::array<int, 3> data = {10, 20, 30};

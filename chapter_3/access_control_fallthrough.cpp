@@ -15,11 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+/**
+ * @file access_control_fallthrough.cpp
+ * @brief Uses deliberate @c switch fall-through so that higher roles also get the permissions of lower roles.
+ */
 // access_control_fallthrough.cpp
 // This program demonstrates the use of fallthrough in switch statements
 // to manage access control based on user roles.
 #include <iostream>
 
+/**
+ * @brief Program entry point. Reads a role (1-3) and lists the permissions it grants.
+ * @return 0 on success.
+ */
 int main()
 {
     int role;
