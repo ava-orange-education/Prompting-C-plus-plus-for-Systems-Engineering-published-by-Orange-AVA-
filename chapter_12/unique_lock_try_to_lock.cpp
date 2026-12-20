@@ -21,6 +21,12 @@
 
 void report_request_count(std::mutex &mutex, const int &request_count)
 {
+    // Attempt to acquire the mutex without blocking.
+    // If the mutex is already locked, the unique_lock will not own the lock.
+    // The lock will be released when the unique_lock goes out of scope.
+    // The std::try_to_lock option allows the unique_lock to attempt to acquire the lock without blocking.
+    // benefit of using std::unique_lock with std::try_to_lock is that it allows the thread to continue executing
+    // without waiting for the lock to become available.
     std::unique_lock<std::mutex> lock(mutex, std::try_to_lock);
     if (!lock.owns_lock())
     {
@@ -28,6 +34,7 @@ void report_request_count(std::mutex &mutex, const int &request_count)
         return;
     }
 
+    // If the lock was acquired, report the request count.
     std::cout << "Requests recorded: " << request_count << '\n';
 }
 

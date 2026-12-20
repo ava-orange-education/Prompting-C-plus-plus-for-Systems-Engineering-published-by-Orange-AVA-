@@ -19,6 +19,10 @@
 #include <mutex>
 #include <utility>
 
+// what is the point of moving unque_lock ownership to a function parameter? The point is that the function parameter
+// can own the lock and manage its lifetime, while the original unique_lock in the caller no longer owns the lock after
+// it has been moved. This allows for better control over the lock's scope and ensures that the mutex is properly
+// unlocked when the function parameter goes out of scope.
 void record_request(std::unique_lock<std::mutex> lock, int &request_count)
 {
     ++request_count;
